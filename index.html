@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kharcha</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f6d7a"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="A personal expense tracker and budget app in rupees. Record income, spending and transfers, set monthly category budgets and savings goals, and view reports. Styled like a red-bound account book.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f7;--card:#fff;--ink:#1c2430;--mute:#5d6775;--line:#d8dee6;--red:#4f6d7a;--onred:#fff;--good:#3f7560;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141920;--card:#1d242e;--ink:#eef1f5;--mute:#a2adbb;--line:#333d4a;--red:#54707d;--good:#8cc3a8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141920;--card:#1d242e;--ink:#eef1f5;--mute:#a2adbb;--line:#333d4a;--red:#54707d;--good:#8cc3a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:0 1rem 6rem}
+header{background:var(--red);color:var(--onred);margin:0 -1rem;padding:1rem;border-radius:0 0 12px 12px}
+h1,h2{margin:0;font-size:1.1rem}h2{margin:1.2rem 0 .4rem}
+.big{font-size:2.6rem;font-weight:800;line-height:1.2}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.5rem;width:100%;min-width:0}
+button{cursor:pointer;font-weight:600;width:auto}
+.primary{background:var(--red);color:var(--onred);width:100%}
+nav{display:flex;gap:.25rem;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px))}nav button{flex:1;min-height:3rem}#month{margin-top:.75rem}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}form .primary{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+small{color:var(--mute);display:block}.in{color:var(--good)}
+.bar{height:.5rem;background:var(--line);border-radius:9px;overflow:hidden;margin:.25rem 0 .6rem}.bar i{display:block;height:100%;background:var(--good)}.bar i.over{background:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tile{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:.6rem .75rem;min-width:0}.tile b{display:block;font-size:1.25rem}.tile small.in{color:var(--good)}
+summary{cursor:pointer;font-weight:600;padding:.75rem 0}#add{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem}
+.fab{position:fixed;right:1rem;bottom:calc(5rem + env(safe-area-inset-bottom,0px));width:3.5rem;height:3.5rem;border-radius:50%;font-size:2rem;line-height:1;background:var(--red);color:var(--onred);z-index:4}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+#add{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:34rem;margin:.75rem auto}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.chips label{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.4rem .15rem;border:2px solid var(--line);border-radius:10px;font-size:.78rem;text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px}.chips label:has(:checked){border-color:var(--red);background:var(--card)}.chips label:has(:focus-visible){outline:2px solid var(--ink)}
+.emo{font-size:1.25rem}.badge{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;color:#fff;font-size:.7rem;font-weight:800}
+#msg{position:fixed;left:1rem;right:1rem;bottom:9rem;z-index:30;background:var(--ink);color:var(--bg);padding:.5rem;border-radius:8px}#msg:empty{display:none}
+</style></head><body><main>
+<header><h1>Kharcha</h1><div class="big" id="bal"></div><div id="sum"></div></header>
+<nav id="nav"></nav>
+<div style="display:flex;gap:.5rem;align-items:end"><button data-step="-1" aria-label="Previous month">‹</button><input type="month" id="month" aria-label="Month"><button data-step="1" aria-label="Next month">›</button></div>
+<div id="view"></div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const KEY='kharcha-v2',CATS=['Food & Drink','Family','Personal','Shopping','Transport','Health & Fitness','Medical','Bills','Gifts'],INC=['Salary','Interest','Bonus','Other Income'],BASE=[],clean=s=>String(s).replace(/[<>&"']/g,'').trim();
+let ACC=BASE;
+let S={tx:[],budgets:{},goals:[],open:{},people:{}},tab='Home',type='Expense';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const $=id=>document.getElementById(id);
+const rs=n=>(n<0?'-':'')+'Rs '+Math.abs(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('month').value=today.slice(0,7);
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${x}</option>`).join('');
+const bar=(v,max)=>`<div class="bar"><i class="${v>max?'over':''}" style="width:${Math.min(100,v/max*100||0)}%"></i></div>`;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='Could not save on this device. Copy a backup from Reports.'}render()}
+const balance=a=>S.tx.reduce((t,x)=>{if(x.type==='Transfer')return t+(x.to===a?x.amt:0)-(x.acc===a?x.amt:0);return x.acc===a?t+(['Income','Borrow','Got back'].includes(x.type)?x.amt:-x.amt):t},+S.open[a]||0);
+const top8=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]),r=e.slice(8).reduce((s,x)=>s+x[1],0);return r?e.slice(0,8).concat([['All the rest',r]]):e};
+function render(){
+ACC=[...new Set(['Cash','NIC','NMB','Laxmi','SCB','NIMB','Esewa','Share Collateral','Global IME'].concat((S.banks||[]).map(clean)))];
+const m=$('month').value,list=S.tx.filter(x=>x.date.startsWith(m)),total=t=>list.filter(x=>x.type===t).reduce((s,x)=>s+x.amt,0);
+const by={};list.filter(x=>x.type==='Expense').forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amt);
+const hid=a=>(S.hidden||[]).includes(a);
+$('bal').textContent=rs(ACC.filter(a=>!hid(a)).reduce((s,a)=>s+balance(a),0));
+$('sum').textContent=tab==='Home'?'Total of accounts shown':`This month: ${rs(total('Income'))} in, ${rs(total('Expense'))} out`;
+$('nav').innerHTML=['Home','Budgets','Goals','Reports'].map(t=>`<button data-tab="${t}" aria-pressed="${t===tab}">${t}</button>`).join('');
+const COL=['#4f6d7a','#c08a6a','#7f9c7a','#b5a15f','#8b7a9e','#6f9ea8','#b87d87','#8d8f6a','#7b86ad','#9a9a9a'],parts=top8(by),spent=total('Expense');
+let at=0;const slices=parts.map(([c,v],i)=>{const from=at;at+=v/spent*100;return `${COL[i%10]} ${from}% ${at}%`});
+const[yy,mm]=m.split('-').map(Number),pm=new Date(Date.UTC(yy,mm-2,1)).toISOString().slice(0,7),before=S.tx.filter(x=>x.type==='Expense'&&x.date.startsWith(pm)).reduce((s,x)=>s+x.amt,0),left=total('Income')-spent,last=S.tx.reduce((d,x)=>x.date>d?x.date:d,'');
+const line=(k,v)=>`<div class="row"><div>${k}</div><b>${v}</b></div>`;
+const review='<h2>Month review</h2>'+line('Money in',rs(total('Income')))+line('Money out',rs(spent))+line(left<0?'Overspent':'Left over',rs(Math.abs(left)))+(before?line('Spending vs last month',rs(Math.abs(spent-before))+(spent>before?' more':' less')):'')+(parts[0]?line('Biggest category',esc(parts[0][0])+', '+rs(parts[0][1])):'')+`<small>Last entry recorded: ${esc(last)}</small>`;
+const pie=review+'<h2>Expenses this month</h2>'+(spent?`<div role="img" aria-label="Expense pie chart, values listed below" style="width:11rem;height:11rem;border-radius:50%;margin:.5rem auto;background:conic-gradient(${slices})"></div>`+parts.map(([c,v],i)=>`<div class="row"><div><span style="display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.5rem;background:${COL[i%10]}"></span>${esc(c)}</div><div>${rs(v)} (${Math.round(v/spent*100)}%)</div></div>`).join(''):'<p>No expenses in this month yet. Add one to see the chart.</p>');
+let h='';
+if(tab==='Home'){
+const flow=(a,t)=>rs(list.filter(x=>x.type===t&&x.acc===a).reduce((s,x)=>s+x.amt,0));
+h='<h2>Accounts</h2><div class="grid">'+ACC.filter(a=>!hid(a)).sort((a,b)=>balance(b)-balance(a)).map(a=>`<div class="tile">${badge(a)} ${a}<b>${rs(balance(a))}</b><small class="in">In ${flow(a,'Income')}</small><small>Out ${flow(a,'Expense')}</small><button data-hide="${a}">Hide</button></div>`).join('')+'</div>'+ACC.filter(hid).map(a=>`<div class="row"><div>${a}<small>Hidden</small></div><button data-show="${a}">Show</button></div>`).join('')+
+'<details><summary>Correct a balance</summary><small>Type what your bank shows today, then press Done or Enter.</small>'+ACC.filter(a=>!hid(a)).map(a=>`<div class="row"><div>${a}</div><div style="width:10rem"><input type="number" step="0.01" inputmode="decimal" data-now="${a}" value="${balance(a)}" aria-label="${a} current balance"></div></div>`).join('')+'</details>'+
+'<h2>Lent and borrowed</h2>'+people()+
+`<details><summary>Add a bank</summary><form id="bank"><input name="name" maxlength="30" placeholder="Bank name" required><input name="open" type="number" step="0.01" placeholder="Current balance"><button class="primary">Add bank</button></form></details>${addForm()}<h2>Entries</h2>`+
+(list.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(x=>`<div class="row"><div>${emo(x.cat?icon(x.cat):TYPES[x.type])} ${x.type==='Transfer'?esc(x.acc||'Outside')+' to '+esc(x.to||'Outside'):esc(x.cat||x.type+': '+x.payee)}<small>${esc(x.date)} ${esc(x.cat&&x.payee?x.payee:'')} ${esc(x.note)}</small></div><div><b class="${x.type==='Income'?'in':''}">${['Expense','Lend','Repay'].includes(x.type)?'-':''}${rs(x.amt)}</b> <button data-del="${x.id}">Delete</button></div></div>`).join('')||'<p>No entries this month. Add your first one above.</p>')}
+if(tab==='Budgets'){const tb=activeCats().reduce((s,c)=>s+(+S.budgets[c]||0),0),gap=tb-spent;
+h=`<div class="tile" style="margin-top:.75rem">Spent of total budget<b>${rs(spent)} of ${rs(tb)}</b>${tb?bar(spent,tb):''}<small>${rs(Math.abs(gap))} ${gap<0?'over budget':'left'}</small></div>`+'<h2>Monthly budgets</h2>'+activeCats().map(c=>{const b=+S.budgets[c]||0,v=by[c]||0;return `<div class="row"><div>${c}<small>${rs(v)} spent${b?(v>b?', '+rs(v-b)+' over':', '+rs(b-v)+' left'):''}</small></div><div style="width:8rem"><input type="number" min="0" data-budget="${c}" value="${b||''}" placeholder="Limit" aria-label="${c} limit"></div></div>${b?bar(v,b):''}`}).join('')}
+if(tab==='Goals')h='<h2>Savings goals</h2>'+S.goals.map((g,i)=>`<div class="row"><div>${esc(g.name)}<small>${rs(g.saved)} of ${rs(g.target)}</small></div><button data-gdel="${i}">Delete</button></div><div class="bar"><i style="width:${Math.min(100,g.saved/g.target*100)}%"></i></div><input type="number" data-goal="${i}" placeholder="Add amount saved, then press Enter" aria-label="Add to goal">`).join('')+`<h2>New goal</h2><form id="goal"><input name="name" placeholder="Goal name" required><input name="target" type="number" min="1" placeholder="Target amount" required><button class="primary">Add goal</button></form>`;
+if(tab==='Reports'){const r=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+h=pie+'<h2>Where the money went</h2>'+(r.map(([c,v])=>`<div>${esc(c)}: ${rs(v)} (${Math.round(v/total('Expense')*100)}%)</div><div class="bar"><i style="width:${v/r[0][1]*100}%"></i></div>`).join('')||'<p>No spending recorded this month.</p>')+
+'<h2>Account balances</h2>'+[...ACC].sort((a,b)=>balance(b)-balance(a)).map(a=>`<div class="row"><div>${a}<small>Now ${rs(balance(a))}</small></div><div style="width:9rem"><input type="number" data-open="${a}" value="${S.open[a]||''}" placeholder="Opening" aria-label="${a} opening balance"></div></div>`).join('')+
+'<h2>Backup</h2><p><button data-act="file">Save backup file</button></p><label>Restore from a backup file<input type="file" id="file" accept=".json,application/json"></label><textarea id="bk" rows="3" aria-label="Backup text" placeholder="Paste a backup here to restore"></textarea><p><button data-act="backup">Show backup</button> <button data-act="restore">Restore backup</button></p>'}
+$('view').innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.step){const[y,m]=$('month').value.split('-').map(Number);$('month').value=new Date(Date.UTC(y,m-1+Number(d.step),1)).toISOString().slice(0,7);render()}
+if(d.act==='file'){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='kharcha-backup-'+today+'.json';l.click()}
+if(d.act==='open'){adding=true;draft='';render()}
+if(d.act==='close'){adding=false;render()}
+if(d.hide){S.hidden=(S.hidden||[]).concat(d.hide);save()}
+if(d.show){S.hidden=S.hidden.filter(a=>a!==d.show);save()}
+if(d.tab){adding=false;tab=d.tab;$('msg').textContent='';render()}
+if(d.del||d.gdel){if(!d.sure){b.dataset.sure=1;b.textContent='Confirm';return}
+if(d.del)S.tx=S.tx.filter(x=>x.id!=d.del);else S.goals.splice(+d.gdel,1);save()}
+if(d.act==='backup'){$('bk').value=JSON.stringify(S);$('bk').select();$('msg').textContent='Copy this text and keep it somewhere safe.'}
+if(d.act==='restore'){try{const n=JSON.parse($('bk').value);if(!Array.isArray(n.tx)||!Array.isArray(n.goals))throw 0;
+n.tx.forEach(x=>{x.amt=+x.amt;x.id=+x.id;x.date=String(x.date)});n.goals.forEach(g=>{g.saved=+g.saved;g.target=+g.target});
+S=Object.assign({budgets:{},open:{}},n);save();$('msg').textContent='Backup restored.'}catch(x){$('msg').textContent='That is not a Kharcha backup. Paste the full text and try again.'}}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(t.id==='file'){if(t.files[0])t.files[0].text().then(x=>{$('bk').value=x;document.querySelector('[data-act=restore]').click()})}
+else if(t.id==='month')render();
+else if(t.name==='type'){type=t.value;draft=document.querySelector('#add [name=amt]').value;render()}
+else if(d.now){if(t.value!==''){S.open[d.now]=+t.value-(balance(d.now)-(+S.open[d.now]||0));save()}}
+else if(d.budget){S.budgets[d.budget]=+t.value;save()}
+else if(d.open){S.open[d.open]=+t.value;save()}
+else if(d.goal){S.goals[d.goal].saved+=+t.value;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+if(e.target.id==='goal')S.goals.push({name:f.name,target:+f.target,saved:0});
+else if(e.target.id==='bank'){const n=clean(f.name);if(!n||ACC.some(a=>a.toLowerCase()===n.toLowerCase())){$('msg').textContent='Enter a bank name you have not used yet.';return}
+(S.banks=S.banks||[]).push(n);S.open[n]=+f.open||0}
+else{if(f.type==='Transfer'&&f.acc===f.to){$('msg').textContent='Choose two different accounts.';return}
+if(f.type==='Expense'){const n=clean(f.newcat||'');if(n){const all=CATS.concat(Object.keys(S.custom||{})),hit=all.find(a=>a.toLowerCase()===n.toLowerCase())||n;(S.custom=S.custom||{})[hit]=today;f.cat=hit}f.cat=f.cat||'Other'}delete f.newcat;
+S.tx.push({...f,amt:+f.amt,id:Date.now()});$('month').value=f.date.slice(0,7)}
+$('msg').textContent='';adding=false;save()});
+const ICONS={food:'🍽️',drink:'🍽️',lunch:'🍱',groc:'🛒',shopping:'🛍️',family:'👨‍👩‍👧',personal:'👤',transfer:'🔁',fuel:'⛽',bill:'💡',transport:'🚕',interest:'📈',sip:'🌱',share:'📊',gift:'🎁',medical:'💊',health:'🏃',parlour:'💅',salary:'💼',bank:'🏦',office:'🏢',tika:'🌺',vape:'💨',tax:'🧾',taas:'🃏',ludo:'🎲',baby:'🍼',travel:'✈️',dubai:'✈️',byd:'🚗',insur:'🛡️',bonus:'🎉',income:'💰',allowance:'💵',book:'📚',diet:'🥗',wedding:'💍',saving:'🐷',dhukuti:'🤝',invest:'📊',rent:'🏠',utilit:'💡',remember:'❓',entertain:'🎬',commission:'💵',claim:'🧾'};
+const icon=n=>{const s=String(n).toLowerCase(),k=Object.keys(ICONS).find(k=>s.includes(k));return k?ICONS[k]:'🏷️'};
+const TYPES={Expense:'💸',Income:'💰',Transfer:'🔁',Lend:'📤',Borrow:'📥','Got back':'✅',Repay:'↩️'};
+const BANKS={Cash:['#3f7560','💵'],NIC:['#a8505a','NIC'],NMB:['#3d6591','NMB'],Laxmi:['#b07d2b','LX'],SCB:['#2f7f7a','SCB'],NIMB:['#75609a','NI'],'Global IME':['#8a5a44','GI'],Esewa:['#57883b','eS']};
+const badge=a=>{const b=BANKS[a]||['#5d6775',a.slice(0,2)];return `<span class="badge" style="background:${b[0]}" aria-hidden="true">${esc(b[1])}</span>`};
+const emo=e=>`<span class="emo" aria-hidden="true">${e}</span>`;
+const chips=(name,list,sel,ic)=>`<div class="chips">`+list.map(v=>`<label><input type="radio" name="${name}" value="${esc(v)}"${v===sel?' checked':''}>${ic(v)}<span>${esc(v)}</span></label>`).join('')+`</div>`;
+let adding=false,draft='';
+function activeCats(){const c=new Date(today);c.setUTCMonth(c.getUTCMonth()-4);const cut=c.toISOString().slice(0,10),used=new Set(S.tx.filter(x=>x.type==='Expense'&&x.date>=cut).map(x=>x.cat)),own=S.custom||{};return [...new Set(CATS.concat(Object.keys(own),[...used]))].filter(n=>used.has(n)||own[n]>=cut||!S.tx.some(x=>x.cat===n))}
+function addForm(){if(!adding)return '<button class="fab" data-act="open" aria-label="Add entry">+</button>';
+const plain=type==='Expense'||type==='Income',list=type==='Income'?[...new Set(INC.concat(S.tx.filter(x=>x.type==='Income').map(x=>x.cat)))]:activeCats();
+return `<div class="sheet"><form id="add"><div class="row"><b>Add entry</b><button type="button" data-act="close">Close</button></div>${chips('type',Object.keys(TYPES),type,v=>emo(TYPES[v]))}
+<input name="amt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount" value="${esc(draft)}" required>
+${plain?'<small>Category</small>'+chips('cat',list,list[0],v=>emo(icon(v))):''}
+${type==='Expense'?'<input name="newcat" maxlength="30" placeholder="Or type a new category" aria-label="New category">':''}
+<small>${type==='Transfer'?'From':'Account'}</small>${chips('acc',ACC,type==='Transfer'?'Laxmi':'Cash',badge)}
+${type==='Transfer'?'<small>To</small>'+chips('to',ACC,'Cash',badge):`<input name="payee" list="names" aria-label="Payee" placeholder="${plain?'Payee (optional)':'Person'}" ${plain?'':'required'}><datalist id="names">${Object.keys(owed()).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`}
+<input name="date" type="date" value="${today}" required aria-label="Date"><input name="note" placeholder="Note" aria-label="Note"><button class="primary">Save entry</button></form></div>`}
+function owed(){const o={...S.people},sign={Lend:1,'Got back':-1,Borrow:-1,Repay:1};S.tx.forEach(x=>{const n=(x.payee||'').trim();if(sign[x.type]&&n)o[n]=(o[n]||0)+sign[x.type]*x.amt});return o}
+function people(){return Object.entries(owed()).filter(p=>p[1]).map(([n,v])=>`<div class="row"><div>${emo(v>0?TYPES.Lend:TYPES.Borrow)} ${esc(n)}<small>${v>0?'Owes you':'You owe'}</small></div><b>${rs(Math.abs(v))}</b></div>`).join('')||'<p>Nothing lent or borrowed right now.</p>'}
+if(!S.people)S.people={};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
