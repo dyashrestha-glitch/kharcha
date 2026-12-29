@@ -1,0 +1,62 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Load the signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::The SIGNING_KEY secret is missing. Add it under Settings, Secrets and variables, Actions, then run this again. See README.md."
+            exit 1
+          fi
+          echo "$SIGNING_KEY" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/kharcha.p12"
+          echo "KEY_FILE=$RUNNER_TEMP/kharcha.p12" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+
+      - name: Get the fonts
+        run: |
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL --retry 3 -o android/fonts/Baloo2.ttf "$base/baloo2/Baloo2%5Bwght%5D.ttf"
+          for w in Regular Medium SemiBold; do curl -fsSL --retry 3 -o "android/fonts/Mukta-$w.ttf" "$base/mukta/Mukta-$w.ttf"; done
+
+      - name: Build
+        run: gradle -p android :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Check the app
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Kharcha.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs Kharcha.apk
+          unzip -l Kharcha.apk | grep assets/index.html
+          if "$tools/aapt2" dump permissions Kharcha.apk | grep -q INTERNET; then echo "::error::The app must not have internet access"; exit 1; fi
+
+      - name: Publish for download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.${{ github.run_number }}" Kharcha.apk \
+            --target "$GITHUB_SHA" \
+            --title "Kharcha 1.${{ github.run_number }}" \
+            --notes "Open this page on your Android phone and tap Kharcha.apk to download it."
