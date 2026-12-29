@@ -1,0 +1,10 @@
+Date,Type,Amount,Category,Account,To account,Person or shop,Note
+,Opening balance,10000,,Cash,,,EXAMPLE - delete these rows
+,Budget,15000,Food & Drink,,,,EXAMPLE
+2026-12-01,Income,50000,Salary,NIC,,Office,EXAMPLE
+2026-12-02,Expense,850,Food & Drink,Cash,,Momo shop,EXAMPLE
+2026-12-03,Transfer,5000,,NIC,Cash,,EXAMPLE
+2026-12-04,Lend,2000,,Cash,,Ram,EXAMPLE
+2026-12-05,Got back,500,,Cash,,Ram,EXAMPLE
+2026-12-06,Borrow,3000,,Cash,,Sita,EXAMPLE
+2026-12-07,Repay,1000,,Cash,,Sita,EXAMPLE

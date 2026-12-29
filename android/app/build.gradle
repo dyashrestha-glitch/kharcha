@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+// The web app at the top of the repository is the single source; copy it in at build time.
+def webFiles = layout.buildDirectory.dir('web').get().asFile
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'
+    }
+    from(rootProject.file('fonts')) {
+        include 'fonts.css', '*.ttf'
+    }
+    into webFiles
+}
+
+android {
+    namespace 'app.kharcha'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.kharcha'
+        minSdk 26
+        // 34 keeps the normal status bar; 35 would draw the page underneath it
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${versionCode}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEY_FILE') ?: 'missing.p12')
+            storeType 'pkcs12'
+            storePassword 'kharcha'
+            keyAlias 'kharcha'
+            keyPassword 'kharcha'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.assets.srcDirs = [webFiles]
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+tasks.named('preBuild') {
+    dependsOn copyWeb
+}
