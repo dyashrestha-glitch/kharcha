@@ -162,7 +162,7 @@ header .track{background:color-mix(in srgb,var(--ink) 13%,transparent);margin-to
 .ckey .k1{width:8px;height:8px;background:color-mix(in srgb,var(--slate) 48%,var(--bg))}.ckey .k2{width:11px;height:11px;background:color-mix(in srgb,var(--slate) 72%,var(--bg))}.ckey .k3{width:14px;height:14px;background:var(--slate)}.ckey .k4{width:14px;height:14px;background:var(--copper)}
 #dots .quiet{margin-top:16px}.step{display:flex;margin:-12px -12px -12px 0}.head .step button{width:48px;height:48px;margin:0;padding:0;display:grid;place-items:center}.step button:disabled{opacity:.3;cursor:default}
 .mdots{padding:26px 0 0}.mdots h3{font:700 19px/1.2 var(--disp)}
-.row.slim{min-height:58px}.acc{display:flex;align-items:center;border-bottom:1px solid var(--line)}.acc:last-child{border:0}.acc .row{flex:1;min-width:0;border:0}.acc .eye{flex:none;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center;color:var(--slate);border-radius:50%}.acc.off .row{opacity:.55}
+.sum .ed{margin-left:auto;color:var(--slate);font-weight:600;min-height:48px;padding-left:14px}.sum .out{color:var(--bad)}.row.slim{min-height:58px}.acc{display:flex;align-items:center;border-bottom:1px solid var(--line)}.acc:last-child{border:0}.acc .row{flex:1;min-width:0;border:0}.acc .eye{flex:none;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center;color:var(--slate);border-radius:50%}.acc.off .row{opacity:.55}
 #cats [aria-pressed=true] i,.grid4 [aria-pressed=true] i{animation:hop .4s}@keyframes hop{40%{transform:translateY(-7px) scale(1.150)}}
 
 /* inputs */
@@ -490,7 +490,7 @@ function spendPie(cs,A,nm,l){
   return`<section><div class="head"><h2>Where the money went</h2></div><div class="pie"><svg viewBox="0 0 300 300" role="group" aria-label="Spending by category">${paths}</svg><div><small>Spent in ${nm}</small><b>${r0(A)}</b></div></div><p class="hint">Tap a slice or a row to see the dates and notes</p>
   ${top.map(([c,v])=>li(c,v,h[c],icon(c),n[c]+(n[c]>1?' entries':' entry'))).join('')}${rest.map(([c,v])=>li(c,v,0,icon(c),n[c]+(n[c]>1?' entries':' entry'))).join('')}${none.length?`<h3 class="nil">Nothing spent in ${nm}</h3><ul>${none.map(c=>`<li><div class="row slim"><span class="ic" aria-hidden="true">${icon(c)}</span><div><b>${esc(c)}</b></div><span class="num">${rs(0)}</span></div></li>`).join('')}</ul>`:''}</section>`}
 /* everything spent on one category this month: by date, or added up by item */
-let reopen='',view='date';
+let reopen='',reAcc='',view='date';
 function category(c){
   const nm=say(month,{month:'long'});
   if(!c){const all=Object.entries(byCat(inMonth(month))).sort((a,b)=>b[1]-a[1]),rest=all.slice(all.length>8?7:8);sheet('Everything else',`<ul>${rest.map(([k,v])=>`<li><button type="button" class="row" data-cat="${esc(k)}"><span class="ic" aria-hidden="true">${icon(k)}</span><div><b>${esc(k)}</b></div><span class="num">${rs(tidy(v))}</span></button></li>`).join('')}</ul>`);return}
@@ -610,24 +610,39 @@ $('#del').onclick=()=>{const old=F.old;$('#add').close();change('Entry deleted',
 
 /* ---------- small sheets ---------- */
 const sh=$('#sheet');
-function sheet(t,h){delete sh.dataset.cat;sh.setAttribute('aria-label',t);sh.innerHTML=`<div class="top"><h2 tabindex="-1" autofocus style="outline:0">${esc(t)}</h2><button class="round" data-close aria-label="Close">${ic('x')}</button></div><form class="stackd" novalidate>${h}<p class="err" role="alert"></p></form>`;if(!sh.open)sh.showModal();sh.scrollTop=0}
+function sheet(t,h){delete sh.dataset.cat;delete sh.dataset.from;sh.setAttribute('aria-label',t);sh.innerHTML=`<div class="top"><h2 tabindex="-1" autofocus style="outline:0">${esc(t)}</h2><button class="round" data-close aria-label="Close">${ic('x')}</button></div><form class="stackd" novalidate>${h}<p class="err" role="alert"></p></form>`;if(!sh.open)sh.showModal();sh.scrollTop=0}
 const err=m=>sh.querySelector('.err').textContent=m,on=(s,f)=>{const e=sh.querySelector(s);if(e)e.onclick=f},submit=f=>sh.querySelector('form').onsubmit=e=>{e.preventDefault();f()},val=s=>{const v=sh.querySelector(s).value;return v.trim()===''?NaN:+v};
 const numField=(id,label,v='',ph='')=>`<label>${label}<input class="field" id="${id}" type="number" step="any" inputmode="decimal" value="${v}" placeholder="${ph}"></label>`;
 sh.addEventListener('change',e=>{const t=e.target;if(t.type==='file'&&t.files[0]){t.files[0].text().then(x=>restore(x,badFile));t.value=''}});
-sh.addEventListener('click',e=>{const m=e.target.closest('[data-act]');if(m)return act(m.dataset.act);if(e.target.closest('[data-close]'))sh.close();const a=e.target.closest('[data-acc]');if(a)account(a.dataset.acc);const dy=e.target.closest('[data-day]');if(dy)dayOf(dy.dataset.day);const bl=e.target.closest('[data-bill]');if(bl)bill(bl.dataset.bill);const wh=e.target.closest('[data-who]');if(wh)person(wh.dataset.who);const c=e.target.closest('[data-cat]');if(c&&c!==sh)category(c.dataset.cat);
-  const t=e.target.closest('[data-tx]');if(t){reopen=sh.dataset.cat;sh.close();openAdd(S.tx[t.dataset.tx],false)}});
-/* after editing an entry opened from a category, go back to that category */
-$('#add').addEventListener('close',()=>{const c=reopen;reopen='';if(c&&tab==='reports'&&!sh.open)category(c)});
+sh.addEventListener('click',e=>{const m=e.target.closest('[data-act]');if(m)return act(m.dataset.act);if(e.target.closest('[data-close]'))sh.close();const a=e.target.closest('[data-acc]');if(a)account(a.dataset.acc);const ea=e.target.closest('[data-edacc]');if(ea)editAccount(ea.dataset.edacc);const dy=e.target.closest('[data-day]');if(dy)dayOf(dy.dataset.day);const bl=e.target.closest('[data-bill]');if(bl)bill(bl.dataset.bill);const wh=e.target.closest('[data-who]');if(wh)person(wh.dataset.who);const c=e.target.closest('[data-cat]');if(c&&c!==sh)category(c.dataset.cat);
+  const t=e.target.closest('[data-tx]');if(t){reopen=sh.dataset.cat;reAcc=sh.dataset.from;sh.close();openAdd(S.tx[t.dataset.tx],false)}});
+/* after editing an entry opened from a category or an account, go back there */
+$('#add').addEventListener('close',()=>{const c=reopen,a=reAcc;reopen=reAcc='';if(c&&tab==='reports'&&!sh.open)category(c);else if(a&&!sh.open)account(a)});
 for(const d of[$('#add'),sh])d.addEventListener('pointerdown',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right))d.close()});
 
 function accounts(){
-  const li=a=>`<li class="acc ${hid(a)?'off':''}"><button type="button" class="row slim" data-acc="${esc(a)}">${badge(a)}<div><b>${esc(a)}</b>${hid(a)?'<small>Hidden</small>':''}</div><span class="num ${balance(a)<0?'out':''}">${rs(balance(a))}</span></button><button type="button" class="eye" data-eye="${esc(a)}" aria-label="${hid(a)?'Show':'Hide'} ${esc(a)}">${ic(hid(a)?'eyeoff':'eye')}</button></li>`,s=[...accs()].sort((a,b)=>hid(a)-hid(b)||balance(b)-balance(a));
+  const li=a=>`<li class="acc ${hid(a)?'off':''}"><button type="button" class="row slim" data-edacc="${esc(a)}">${badge(a)}<div><b>${esc(a)}</b>${hid(a)?'<small>Hidden</small>':''}</div><span class="num ${balance(a)<0?'out':''}">${rs(balance(a))}</span></button><button type="button" class="eye" data-eye="${esc(a)}" aria-label="${hid(a)?'Show':'Hide'} ${esc(a)}">${ic(hid(a)?'eyeoff':'eye')}</button></li>`,s=[...accs()].sort((a,b)=>hid(a)-hid(b)||balance(b)-balance(a));
   sheet('Accounts',`<p class="soft">Tap the eye to hide an account from Home and its total. Tap a name to correct or delete it.</p><ul>${s.map(li).join('')}</ul><button type="button" class="quiet" id="newacc">Add an account</button>`);
   sh.querySelector('ul').onclick=e=>{const a=e.target.closest('[data-eye]')?.dataset.eye;if(!a)return;const y=sh.scrollTop;change(a+(hid(a)?' is back on Home':' hidden from Home'),()=>flip(a));accounts();sh.scrollTop=y;[...sh.querySelectorAll('[data-eye]')].find(b=>b.dataset.eye===a).focus({preventScroll:true})};
   on('#newacc',()=>{sheet('Add an account',`<label>Account name<input class="field" id="an" maxlength="30" autocomplete="off"></label>${numField('ab','Balance today','','0')}<button class="go">Add account</button>`);
     submit(()=>{const n=clean(sh.querySelector('#an').value),v=val('#ab')||0;if(!n||accs().some(a=>a.toLowerCase()===n.toLowerCase()))return err('Enter an account name you have not used yet.');sh.close();change(n+' added',()=>{const b=BASE.find(a=>a.toLowerCase()===n.toLowerCase())||n;S.gone=(S.gone||[]).filter(a=>a!==b);if(!BASE.includes(b))(S.banks=S.banks||[]).push(b);S.open[b]=0;S.open[b]=tidy(v-balance(b))})})});
 }
+/* tap an account: what was spent from it, newest first, across all months */
+let accView='Expense';
 function account(a){
+  let n=20;const nm=say(month,{month:'long'}),b=balance(a),sp=sum(of(inMonth(month).filter(x=>x.acc===a),'Expense'));
+  sheet(a,`<div class="sum">${badge(a)}<div><b class="${b<0?'out':''}">${rs(b)}</b><span class="soft">${rs(sp)} spent in ${nm}</span></div><button type="button" class="ed" id="edacc">Edit</button></div>
+  <div class="seg" id="aview"><button type="button" data-v="Expense">Expenses</button><button type="button" data-v="all">Everything</button></div><div id="alist" style="margin-top:-14px"></div>`);
+  sh.dataset.from=a;
+  const item=x=>{const plus=x.type==='Transfer'?x.to===a:PLUS.includes(x.type);return`<li><button type="button" class="row" data-tx="${S.tx.indexOf(x)}"><span class="ic" aria-hidden="true">${x.cat?icon(x.cat):glyph(TYPES[x.type]||'tag')}</span><div><b>${esc(name(x))}</b><small>${esc([x.cat&&x.payee,x.note].filter(Boolean).join(', '))}</small></div><span class="num ${plus?'in':''}">${accView==='all'?plus?'+':'−':''}${rs(x.amt)}</span></button></li>`};
+  const put=()=>{
+    const l=sorted(S.tx.filter(x=>accView==='all'?x.acc===a||x.to===a:x.type==='Expense'&&x.acc===a)),y=today().slice(0,4);let h='',k='';
+    for(const x of l.slice(0,n)){if(x.date!==k){if(k)h+='</ul>';k=x.date;const t=sum(l.filter(z=>z.date===k&&z.type==='Expense'));h+=`<div class="day"><span>${k.slice(0,4)===y?dayName(k):say(k,{day:'numeric',month:'long',year:'numeric'})}</span><span>${t?rs(t)+' spent':''}</span></div><ul>`}h+=item(x)}
+    press1(sh.querySelector('#aview'),accView,'v');sh.querySelector('#alist').innerHTML=l.length?h+'</ul>'+(l.length>n?'<button type="button" class="plain" id="aold">Show older</button>':''):none(accView==='all'?'Nothing here yet':'No expenses from '+esc(a)+' yet','Entries you add will show up here.');
+    on('#aold',()=>{n+=40;put()})};
+  put();sh.querySelector('#aview').onclick=e=>{const b=e.target.closest('button');if(b){accView=b.dataset.v;n=20;put()}};on('#edacc',()=>editAccount(a));
+}
+function editAccount(a){
   const l=inMonth(month).filter(x=>x.acc===a),b=balance(a),o=+S.open[a]||0;
   sheet(a,`<ul class="facts"><li><span>Income in ${say(month,{month:'long'})}</span><span class="num">${rs(sum(of(l,'Income')))}</span></li><li><span>Spent in ${say(month,{month:'long'})}</span><span class="num">${rs(sum(of(l,'Expense')))}</span></li></ul>
   ${numField('now','Balance today, if it needs correcting',b)}<details><summary>Opening balance</summary>${numField('op','Before your first entry',o)}</details><button class="go">Save balance</button><div class="two"><button type="button" class="quiet" id="see">See entries</button><button type="button" class="quiet" id="hide">${hid(a)?'Show on Home':'Hide from Home'}</button></div>${accs().length>1?'<button type="button" class="plain del" id="delacc">Delete account</button>':''}`);
