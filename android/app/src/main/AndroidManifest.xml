@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- The only permission. There is deliberately no INTERNET permission, so messages cannot leave the phone. -->
+    <!-- The only permission. There is deliberately no INTERNET permission, so messages cannot leave the phone.
+         Notification access is separate: the user switches it on in the phone's settings. -->
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!-- Lets a notification show its app's name, such as eSewa. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -16,6 +25,16 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".Notices"
+            android:exported="true"
+            android:label="Kharcha"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
         <!-- The home screen icon. One of these is on at a time; MainActivity picks it from how the month is going. -->
         <activity-alias

@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
@@ -29,7 +30,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
-/** Shows the Kharcha web page from inside the app and lets it read the SMS inbox. */
+/** Shows the Kharcha web page from inside the app and lets it read the SMS inbox and payment notifications. */
 public class MainActivity extends Activity {
     // Reserved by Google for pages packed inside an app; nothing is fetched from the internet.
     private static final String HOST = "appassets.androidplatform.net";
@@ -69,6 +70,7 @@ public class MainActivity extends Activity {
         super.onResume();
         away = false;
         web.onResume();
+        Notices.wake(this);
         if (loaded) js("resume()");
     }
 
@@ -180,6 +182,49 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", getPackageName(), null)));
             });
+        }
+
+        @JavascriptInterface
+        public String noteStatus() {
+            return Notices.allowed(MainActivity.this) ? "granted" : "denied";
+        }
+
+        /** Opens the phone's own page for notification access; only the user can switch it on. */
+        @JavascriptInterface
+        public void askNotes() {
+            runOnUiThread(() -> {
+                away = true;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                                        Notices.self(MainActivity.this).flattenToString()));
+                        return;
+                    } catch (RuntimeException e) {
+                        // this phone has no page for a single app: open the full list instead
+                    }
+                }
+                try {
+                    startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+                } catch (RuntimeException e) {
+                    away = false;
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void setNotes(boolean on) {
+            Notices.turn(MainActivity.this, on);
+        }
+
+        @JavascriptInterface
+        public String readNotes() {
+            return Notices.waiting(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void doneNotes(String last) {
+            Notices.done(MainActivity.this, Long.parseLong(last));
         }
 
         /** happy, calm or worried: which pot the home screen icon should show. */
