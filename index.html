@@ -173,7 +173,7 @@ header .track{background:color-mix(in srgb,var(--ink) 13%,transparent);margin-to
 .cal .peak i{width:36px;height:36px;background:var(--copper);color:var(--clasp);display:grid;place-items:center;font:700 17px/1 var(--disp)}.cal .p1 i{width:40px;height:40px}.cal .p2 i{background:color-mix(in srgb,var(--copper) 72%,var(--bg))}.cal .p3 i{background:color-mix(in srgb,var(--copper) 50%,var(--bg))}.cal .now i{outline:2px solid var(--ink);outline-offset:2px}
 .ckey{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-top:12px;font-size:13px;color:var(--soft)}.ckey span{display:flex;align-items:center;gap:5px}.ckey i{border-radius:50%;flex:none}.ckey .k0{width:14px;height:14px}
 .ckey .k1{width:8px;height:8px;background:color-mix(in srgb,var(--slate) 48%,var(--bg))}.ckey .k2{width:11px;height:11px;background:color-mix(in srgb,var(--slate) 72%,var(--bg))}.ckey .k3{width:14px;height:14px;background:var(--slate)}.ckey .k4{width:18px;height:18px;background-color:var(--copper);color:var(--clasp);display:grid;place-items:center;font:700 12px/1 var(--disp)}.ckey .k4.p2{background-color:color-mix(in srgb,var(--copper) 72%,var(--bg))}.ckey .k4.p3{background-color:color-mix(in srgb,var(--copper) 50%,var(--bg))}
-#sheet .edl .row small{white-space:normal;overflow:visible}#sheet .edl .row{padding-block:8px}.rep>span{flex:1}#lsay:empty{display:none}#sheet h3:has(+#lcus){margin-bottom:-12px}.ltot{display:grid;gap:2px}.ltot b{font:700 32px/1.1 var(--disp);font-variant-numeric:tabular-nums}.ltot small,.ltot span{color:var(--soft)}.ltot small{font-size:14px}
+#sheet .edl .row small{white-space:normal;overflow:visible}#sheet .edl .row{padding-block:8px}.rep>span{flex:1}#lsay:empty{display:none}#sheet h3:has(+#lcus){margin-bottom:-12px}.big3 span small{display:block;color:var(--soft);font-size:14px}.big3 b{font:700 20px/1.3 var(--disp);white-space:nowrap}.big3 .out{color:var(--bad)}.inc h3{margin:6px 0 0}.bank{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-bottom:4px}.bank span{display:flex;align-items:center;gap:10px;min-width:0}.move .soft{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}.ltot{display:grid;gap:2px}.ltot b{font:700 32px/1.1 var(--disp);font-variant-numeric:tabular-nums}.ltot small,.ltot span{color:var(--soft)}.ltot small{font-size:14px}
 #dots .quiet{margin-top:16px}.step{display:flex;margin:-12px -12px -12px 0}.head .step button{width:48px;height:48px;margin:0;padding:0;display:grid;place-items:center}.step button:disabled{opacity:.3;cursor:default}
 
 .sum .ed{margin-left:auto;color:var(--slate);font-weight:600;min-height:48px;padding-left:14px}.sum .out{color:var(--bad)}.row.slim{min-height:58px}.acc{display:flex;align-items:center;border-bottom:1px solid var(--line)}.acc:last-child{border:0}.acc .row{flex:1;min-width:0;border:0}.acc .eye{flex:none;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center;color:var(--slate);border-radius:50%}.acc.off .row{opacity:.55}
@@ -526,7 +526,7 @@ reports(){
   const nm=say(month,{month:'long'}),pn=say(prev,{month:'long'}),by=byCat(l),cs=Object.entries(by).sort((a,b)=>b[1]-a[1])
   return`<header>${bar('Reports')}<div class="lead">${!A?`Nothing spent in ${nm}`:!Bp?`${r0(A)} spent in ${nm}`:!Math.round(d)?`Same spending as ${pn}`:`${r0(Math.abs(d))} ${d>0?'more':'less'} than ${cur?'this point in ':''}${pn}`}</div>
   <div class="io key"><span><small><i class="sp"></i>Spent</small><b class="num">${r0(A)}</b></span><span><small><i class="${inc&&inc<A?'ov':'lf'}"></i>${inc&&inc<A?'Overspent':'Left after spending'}</small><b class="num">${inc?r0(Math.abs(tidy(inc-A))):'No income added'}</b></span></div>
-  <div class="bars">${ms.map((m,i)=>{const x=tot[i];return`<button data-m="${m}" class="${m===month?'on':''}" aria-pressed="${m===month}" aria-label="${say(m,{month:'long',year:'numeric'})}, ${rs(x.v)} spent${x.left===null?'':`, ${rs(Math.abs(x.left))} ${x.left<0?'overspent':'left after spending'}`}"><span class="plot"><u style="bottom:${z}%"></u><i class="sp" style="bottom:${z}%;height:${hh(x.v)}%"></i>${x.left?`<i class="${x.left<0?'ov':'lf'}" style="${x.left<0?`top:${100-z}%`:`bottom:${z}%`};height:${hh(Math.abs(x.left))}%"></i>`:''}</span>${say(m,{month:'short'})}</button>`}).join('')}</div><p class="mcap">Tap a month to see its amounts.</p></header>
+  <div class="bars">${ms.map((m,i)=>{const x=tot[i];return`<button data-flow="${m}" class="${m===month?'on':''}" aria-pressed="${m===month}" aria-label="${say(m,{month:'long',year:'numeric'})}, ${rs(x.v)} spent${x.left===null?'':`, ${rs(Math.abs(x.left))} ${x.left<0?'overspent':'left after spending'}`}"><span class="plot"><u style="bottom:${z}%"></u><i class="sp" style="bottom:${z}%;height:${hh(x.v)}%"></i>${x.left?`<i class="${x.left<0?'ov':'lf'}" style="${x.left<0?`top:${100-z}%`:`bottom:${z}%`};height:${hh(Math.abs(x.left))}%"></i>`:''}</span>${say(m,{month:'short'})}</button>`}).join('')}</div><p class="mcap">Tap a month to see its income and spending.</p></header>
   ${spendPie(cs,A,nm,l)}
   ${S.tx.some(x=>INVT.includes(x.type))?`<section><div class="head"><h2>Invested in ${nm}</h2></div><button class="row" data-inv style="border:0"><span class="ic" aria-hidden="true">${glyph('plant')}</span><div><b>${rs(sum(of(l,'Invest')))}</b><small>${sum(of(l,'Cash out'))?rs(sum(of(l,'Cash out')))+' taken out':'Not counted as spending'}</small></div>${ic('r')}</button></section>`:''}
   ${smsPanel()}`}
@@ -551,7 +551,7 @@ function category(c){
   const nm=say(month,{month:'long'});
   if(!c){const all=Object.entries(byCat(inMonth(month))).sort((a,b)=>b[1]-a[1]),rest=all.slice(all.length>8?7:8);sheet('Everything else',`<ul>${rest.map(([k,v])=>`<li><button type="button" class="row" data-cat="${esc(k)}"><span class="ic" aria-hidden="true">${icon(k)}</span><div><b>${esc(k)}</b></div><span class="num">${rs(tidy(v))}</span></button></li>`).join('')}</ul>`);return}
   const get=m=>of(inMonth(m),'Expense').filter(x=>x.cat===c),l=sorted(get(month)),T=sum(l),A=sum(of(inMonth(month),'Expense')),prev=shift(month,-1),now=month===today().slice(0,7),B=sum(get(prev).filter(x=>!now||x.date.slice(8,10)<=today().slice(8))),n=dim(parse(month)),d=Array(n).fill(0);
-  if(!l.length)return;l.forEach(x=>d[+x.date.slice(8,10)-1]+=x.amt);const mx=Math.max(...d),z=tidy(T-B),what=x=>x.note&&x.note!=='Bank SMS'?x.note:x.payee||'',sub=x=>[what(x)!==x.payee&&x.payee,x.acc].filter(Boolean).join(', ');
+  if(!l.length)return;l.forEach(x=>d[+x.date.slice(8,10)-1]+=x.amt);const mx=Math.max(...d),z=tidy(T-B),what=x=>x.note&&!AUTO.includes(x.note)?x.note:x.payee||'',sub=x=>[what(x)!==x.payee&&x.payee,x.acc].filter(Boolean).join(', ');
   const item=x=>`<li><button type="button" class="row" data-tx="${S.tx.indexOf(x)}"><div><b${what(x)?'':' class="soft" style="font-weight:400"'}>${esc(what(x)||'No note, tap to add one')}</b><small>${esc(sub(x))}</small></div><span class="num">${rs(x.amt)}</span></button></li>`;
   const byDate=()=>{let h='',k='';for(const x of l){if(x.date!==k){if(k)h+='</ul>';k=x.date;const day=l.filter(y=>y.date===k);h+=`<div class="day"><span>${say(k,{weekday:'long',day:'numeric',month:'long'})}</span>${day.length>1?`<span>${rs(sum(day))}</span>`:''}</div><ul>`}h+=item(x)}return h+'</ul>'};
   const byItem=()=>{const g={};for(const x of l){const w=what(x)||'No note',k=w.toLowerCase();(g[k]=g[k]||{w,t:0,d:[]}).t+=x.amt;g[k].d.push(x.date)}return'<ul style="margin-top:8px">'+Object.values(g).sort((a,b)=>b.t-a.t).map(g=>`<li><div class="row"><div><b>${esc(g.w)}</b><small style="white-space:normal">${g.d.length>1?g.d.length+' times: ':''}${[...new Set(g.d)].reverse().map(k=>say(k,{day:'numeric',month:'short'})).join(', ')}</small></div><span class="num">${rs(tidy(g.t))}</span></div></li>`).join('')+'</ul>'};
@@ -627,7 +627,7 @@ function catEdit(k,a){
     if(b===a&&pic===iconKey(a))return catList(k);
     change(!a?b+' added':b===a?'Icon changed':`${a} is now ${b}`,()=>{if(!a){const h=addCat(b,KIND[k][1][0]);if(k!=='exp'&&!catNames(k).includes(h))((S.extra=S.extra||{})[k]=S.extra[k]||[]).push(h);keepIcon(h,pic);return}if(b!==a)moveCat(k,a,b);if(pic!==iconKey(b))keepIcon(b,pic)});catList(k)})}
 function moveAcc(a,b){
-  const pic=markOf(a),root=S.was?.[a]||a;S.tx.forEach(x=>{if(x.acc===a)x.acc=b;if(x.to===a)x.to=b});for(const x of[...(S.bills||[]),...(S.sms?.wait||[])]){if(x.acc===a)x.acc=b;if(x.to===a)x.to=b}
+  const pic=markOf(a),root=S.was?.[a]||a;S.tx.forEach(x=>{if(x.acc===a)x.acc=b;if(x.to===a)x.to=b});for(const x of[...(S.bills||[]),...(S.sms?.wait||[]),...(S.sms?.wait||[]).map(x=>x.pair).filter(Boolean),...(S.sms?.pairs||[]),...(S.sms?.half||[])]){if(x.acc===a)x.acc=b;if(x.to===a)x.to=b}
   const f=S.sms?.from||{};for(const k in f)if(f[k]===a)f[k]=b;swap(S.open,a,b);S.hidden=(S.hidden||[]).map(x=>x===a?b:x);
   S.banks=(S.banks||[]).filter(x=>clean(x)!==a);if(BASE.includes(a))S.gone=[...new Set((S.gone||[]).concat(a))];if(BASE.includes(b))S.gone=(S.gone||[]).filter(x=>x!==b);else S.banks.push(b);
   if(S.was)delete S.was[a];if(root!==b&&!SENDERS[b])(S.was=S.was||{})[b]=root;if(S.marks)delete S.marks[a];if(pic!==autoMark(b))(S.marks=S.marks||{})[b]=pic}
@@ -830,6 +830,13 @@ function dropAccount(a){
     S.banks=(S.banks||[]).filter(x=>clean(x)!==a);if(BASE.includes(a))S.gone=(S.gone||[]).concat(a);S.hidden=(S.hidden||[]).filter(x=>x!==a);delete S.open[a];if(S.marks)delete S.marks[a];if(S.was)delete S.was[a];S.bills=(S.bills||[]).filter(x=>x.acc!==a);})};
   on('#dkeep',()=>go2(false));on('#dall',()=>go2(true));
 }
+/* one month at a glance: spending as one total, income by the account it came into */
+const AUTO=['Bank SMS','Notification'];
+function flow(m){
+  const l=inMonth(m),ex=of(l,'Expense'),inn=sorted(of(l,'Income')),A=sum(ex),I=sum(inn),left=tidy(I-A),g={};for(const x of inn)(g[x.acc]=g[x.acc]||[]).push(x);
+  const item=x=>`<li><button type="button" class="row" data-tx="${S.tx.indexOf(x)}"><span class="ic" aria-hidden="true">${icon(x.cat)}</span><div><b>${esc(x.cat||'Income')}</b><small>${esc([say(x.date,{weekday:'short',day:'numeric',month:'short'}),x.payee,!AUTO.includes(x.note)&&x.note].filter(Boolean).join(', '))}</small></div><span class="num in">+${rs(x.amt)}</span></button></li>`;
+  sheet(say(m,{month:'long',year:'numeric'}),`<ul class="facts big3"><li><span>Income</span><b class="num">${rs(I)}</b></li><li><span>Total spent<small>${ex.length?ex.length===1?'1 payment':ex.length+' payments':'Nothing spent'}</small></span><b class="num">${rs(A)}</b></li>${I?`<li><span>${left<0?'Overspent':'Left after spending'}</span><b class="num ${left<0?'out':''}">${rs(Math.abs(left))}</b></li>`:''}</ul>
+  ${inn.length?`<div class="inc"><h3>Where the income came in</h3>${Object.entries(g).sort((a,b)=>sum(b[1])-sum(a[1])).map(([a,x])=>`<div class="bank"><span>${badge(a)}<b>${esc(a||'No account')}</b></span><b class="num">${rs(sum(x))}</b></div><ul>${x.map(item).join('')}</ul>`).join('')}</div>`:'<p class="soft">No income added this month. Tap Add, then Income, to record your salary.</p>'}`)}
 function dayOf(k){const l=sorted(S.tx.filter(x=>x.date===k));sheet(say(k,{weekday:'long',day:'numeric',month:'long'}),`<p class="soft">${rs(sum(of(l,'Expense')))} spent</p><ul>${l.map(row).join('').replace(/<button class="row"/g,'<button type="button" class="row"')}</ul>`)}
 function person(p){
   const v=owed()[p],m=v>0?[['Got back','They paid me back'],['Lend','I lent more']]:[['Repay','I paid them back'],['Borrow','I borrowed more']];
@@ -839,16 +846,16 @@ function person(p){
 function limit(c){
   const mn=say(month,{month:'long'}),o=once(c),u=+S.budgets[c]||0,d=due(c),w=o||u,b=limitOf(c),l=of(inMonth(month),'Expense').filter(x=>x.cat===c),v=sum(l),t=new Date(),cur=month===today().slice(0,7),n=dim(t)-t.getDate()+1,day=o||d?0:Math.floor((b-v)/n),reps=every().filter(e=>e.c===c);let one=!!o;
   sheet(c+' budget',`<div class="sum"><span class="ic" aria-hidden="true">${icon(c)}</span><div><b>${rs(v)}</b><span class="soft">spent in ${mn}${b?` of ${rs(b)}`:''}</span></div></div>${b?`<p class="${v>b?'out':'soft'}">${v>b?`${rs(tidy(v-b))} over the limit.`:cur&&day>0?n>1?`${rs(tidy(b-v))} left. That’s ${r0(day)} a day until the month ends.`:`${rs(tidy(b-v))} left for today.`:`${rs(tidy(b-v))} left.`}</p>`:''}${l.length?'<button type="button" class="quiet" id="lsee">See these entries</button>':''}
-  ${numField('lim','Limit in rupees',w||'','No limit')}<div class="pills wrap" id="lfor"><button type="button" data-v="all">Every month</button><button type="button" data-v="one">Only ${say(month,{month:'long',year:'numeric'})}</button></div><p class="soft" id="lsay"></p>${reps.map(e=>`<button type="button" class="note rep" data-rep="${esc(e.id)}"><span><b>${rs(e.v)} ${often(e.n)}</b><small>Added on top, ${nextOf(e)===today().slice(0,7)?'this month':'next in '+say(nextOf(e),{month:'long',year:'numeric'})}</small></span>${ic('r')}</button>`).join('')}<button class="go">Save limit</button>${w?`<button type="button" class="plain del" id="nolim">${o?`Remove the ${mn} limit`:'Remove limit'}</button>`:''}<button type="button" class="quiet" id="chic">Change icon</button>`);on('#chic',()=>iconSheet(c));on('#lsee',()=>category(c));sh.querySelectorAll('[data-rep]').forEach(x=>x.onclick=()=>planOne(every().find(e=>String(e.id)===x.dataset.rep)));
+  ${numField('lim','Limit in rupees',w||'','No limit')}<div class="pills wrap" id="lfor"><button type="button" data-v="all">Every month</button><button type="button" data-v="one">Only ${say(month,{month:'long',year:'numeric'})}</button><button type="button" data-v="few">Every few months</button></div><p class="soft" id="lsay"></p>${reps.map(e=>`<button type="button" class="note rep" data-rep="${esc(e.id)}"><span><b>${rs(e.v)} ${often(e.n)}</b><small>Added on top, ${nextOf(e)===today().slice(0,7)?'this month':'next in '+say(nextOf(e),{month:'long',year:'numeric'})}</small></span>${ic('r')}</button>`).join('')}<button class="go">Save limit</button>${w?`<button type="button" class="plain del" id="nolim">${o?`Remove the ${mn} limit`:'Remove limit'}</button>`:''}<button type="button" class="quiet" id="chic">Change icon</button>`);on('#chic',()=>iconSheet(c));on('#lsee',()=>category(c));sh.querySelectorAll('[data-rep]').forEach(x=>x.onclick=()=>planOne(every().find(e=>String(e.id)===x.dataset.rep)));
   const f=sh.querySelector('#lim'),paint=()=>{press1(sh.querySelector('#lfor'),one?'one':'all','v');sh.querySelector('#lsay').textContent=one?u?`${mn} uses this. Other months stay at ${rs(u)}.`:`Counts in ${mn} only. Other months have no limit.`:o?`This also replaces the ${mn} limit of ${rs(o)}.`:'';};paint();
-  sh.querySelector('#lfor').onclick=e=>{const k=e.target.closest('button')?.dataset.v;if(!k)return;const was=one?o:u;one=k==='one';if(f.value===String(was||'')||f.value===String(w||''))f.value=(one?o||u:u||o)||'';paint()};
+  sh.querySelector('#lfor').onclick=e=>{const k=e.target.closest('button')?.dataset.v;if(!k)return;if(k==='few')return planOne(null,c,f.value===String(w||'')?'':f.value);const was=one?o:u;one=k==='one';if(f.value===String(was||'')||f.value===String(w||''))f.value=(one?o||u:u||o)||'';paint()};
   submit(()=>{const x=val('#lim');if(!(x>=0))return err('Enter a number, 0 or more.');sh.close();change(x?one?`${c} limit saved for ${mn}`:c+' limit saved':c+' limit removed',()=>{if(one)setOnce(c,month,x);else{S.budgets[c]=x;setOnce(c,month,0)}})});
   on('#nolim',()=>{sh.close();change(o?`${mn} limit removed`:c+' limit removed',()=>{if(o)setOnce(c,month,0);else S.budgets[c]=0})});
 }
 /* a budget for one month, or one that comes back every few months. Given one of those, it edits it */
-function planOne(old){
-  const now=today().slice(0,7),std=['0','2','3','6','12'];let c=old?.c||'',n=old?String(old.n):'0',own=old&&!std.includes(n);
-  sheet(old?'Custom budget':'Add a custom budget',`<p class="soft">This is added on top of the usual limit, only in the months you choose.</p><div><span class="tag">What is it for?</span><div class="pills wrap" id="pcat">${[...new Set(activeCats().concat(c||[]))].map(n=>`<button type="button" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div><input class="field" id="pnew" maxlength="30" autocomplete="off" aria-label="New category" placeholder="Or type a new one, such as Insurance">${numField('pamt','Amount in rupees',old?.v||'','0')}
+function planOne(old,pre,amt){
+  const now=today().slice(0,7),std=['0','2','3','6','12'];let c=old?.c||pre||'',n=old?String(old.n):pre?'3':'0',own=old&&!std.includes(n);
+  sheet(pre?pre+' budget':old?'Custom budget':'Add a custom budget',`<p class="soft">This is added on top of the usual limit, only in the months you choose.</p><div${pre?' hidden':''}><span class="tag">What is it for?</span><div class="pills wrap" id="pcat">${[...new Set(activeCats().concat(c||[]))].map(n=>`<button type="button" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div><input class="field" id="pnew"${pre?' hidden':''} maxlength="30" autocomplete="off" aria-label="New category" placeholder="Or type a new one, such as Insurance">${numField('pamt','Amount in rupees',old?.v||amt||'','0')}
   <div><span class="tag">How often?</span><div class="pills wrap" id="pfreq">${[['0','Once'],['2','Every 2 months'],['3','Every 3 months'],['6','Every 6 months'],['12','Every year'],['x','Other']].map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>
   <label id="pown">Repeat after how many months?<input class="field" id="pn" type="number" min="2" max="60" step="1" inputmode="numeric" value="${own?n:4}"></label><label><span id="pml"></span><input class="field" id="pmon" type="month" value="${old?old.from:month<now?now:month}"></label><p class="soft" id="psay" aria-live="polite" hidden></p><button class="go">Save budget</button>${old?'<button type="button" class="plain del" id="pdel">Delete this budget</button>':''}`);
   const q=x=>sh.querySelector(x),gap=()=>own?Math.round(val('#pn')):+n,okMon=m=>/^\d{4}-\d\d$/.test(m);
@@ -976,7 +983,7 @@ function backupText(){sheet('Backup as text',`<label>Copy this and keep it safe,
 
 /* ---------- bank SMS (only inside the Android app; websites cannot read messages) ---------- */
 const N=window.KharchaAndroid||null;
-const sms=()=>{const d={on:false,since:0,auto:true,wait:[],shops:{},from:{},note:false,seen:[]},s=S.sms||(S.sms={});for(const k in d)if(!(k in s))s[k]=d[k];return s};
+const sms=()=>{const d={on:false,since:0,auto:true,wait:[],shops:{},from:{},note:false,seen:[],pairs:[],half:[]},s=S.sms||(S.sms={});for(const k in d)if(!(k in s))s[k]=d[k];return s};
 const smsOn=()=>!!N&&sms().on&&N.smsStatus()==='granted',canNote=()=>!!N?.noteStatus,noteOn=()=>canNote()&&sms().note&&N.noteStatus()==='granted';
 let lastId=0;const uid=()=>lastId=Math.max(Date.now(),lastId+1);
 /* who sent it: checked against the sender first, then the text */
@@ -1042,9 +1049,17 @@ function readOne(m){
   if(!amt)return null;
   const who=shopIn(b),d=new Date(+m.date||Date.now()),date=key(d);
   const cash=dir==='out'&&/\b(at|via|from|by|through|in|using)\s+(\S+\s+){0,3}?atm\b|\batm[ -]*(withdraw\w*|cash|wdl?|wd)\b|\bcash withdraw/i.test(t);
-  return{id:uid(),dir,amt,abroad,acc,who:cash?'':who,cat:dir==='out'&&!cash?guess(who)||(sipText(b)?nowName('inv','SIP'):''):'',cash,date,k,v:m.app?'n':'s',t:+m.date||Date.now(),body:b.slice(0,400)}}
+  const own=dir==='out'&&!cash&&who?bankOf('',who):'',mine=own&&own!==acc&&norm(who.replace(SENDERS[S.was?.[own]||own]||own,' ').replace(/\b(load(ed|ing)?|top ?-?up|transfer|wallet|bank|fund|deposit|account|own|self|to|asia|ltd|limited)\b/gi,' ')).length<3?own:'';
+  return{id:uid(),dir,amt,abroad,acc,own:mine,who:cash?'':who,cat:dir==='out'&&!cash&&!mine?guess(who)||(sipText(b)?nowName('inv','SIP'):''):'',cash,date,k,v:m.app?'n':'s',t:+m.date||Date.now(),body:b.slice(0,400)}}
 const twin=p=>S.tx.some(x=>Math.abs(x.amt-p.amt)<.01&&Math.abs(parse(x.date)-parse(p.date))<=864e5+36e5&&(p.dir==='out'?x.acc===p.acc&&!PLUS.includes(x.type):x.to===p.acc||(x.acc===p.acc&&PLUS.includes(x.type))));
 const entry=(p,o)=>{const e={type:o.type,amt:o.amt,acc:o.acc,date:p.date,note:p.v==='n'?'Notification':'Bank SMS',id:uid()};if(o.type==='Transfer')e.to=o.to;else{e.cat=o.cat;e.payee=p.who}return e};
+/* money moved between two of your own accounts arrives as "sent" from one and "received" in the other */
+const DAY=864e5,feeOf=(o,i)=>tidy(o.amt-i.amt);
+function mate(p){
+  if(!p.acc||p.abroad||p.cash||p.dup||p.cat)return null;
+  const l=sms().wait.filter(x=>{if(x.pair||x.apart||x.dir===p.dir||!x.acc||x.acc===p.acc||x.abroad||x.cash||x.dup||x.cat||Math.abs(x.t-p.t)>2*DAY)return false;const[o,i]=p.dir==='out'?[p,x]:[x,p],f=feeOf(o,i);return f>=0&&f<=Math.min(25,i.amt*.05)});
+  const e=l.filter(x=>x.amt===p.amt),c=e.length?e:l;return c.length===1?c[0]:null}
+const moved=(o,i)=>{S.tx.push(entry(o,{type:'Transfer',amt:i.amt,acc:o.acc,to:i.acc}));const f=feeOf(o,i);if(f>0)S.tx.push(entry({...o,who:''},{type:'Expense',amt:f,acc:o.acc,cat:addCat('Bank fees','Expense')}))};
 /* read everything that arrived since last time; sure ones are saved, the rest wait for you */
 function readNew(){
   const get=f=>{try{return JSON.parse(f())}catch{return[]}},s=sms(),texts=smsOn()?get(()=>N.readSms(String(s.since))):[],notes=noteOn()?get(()=>N.readNotes()):[],l=[...texts,...notes].sort((a,b)=>a.date-b.date);
@@ -1054,7 +1069,15 @@ function readNew(){
     /* one payment often arrives as an SMS and a notification: the second one is dropped, but may name the shop */
     const near=s.seen.filter(e=>e.v!==p.v&&e.a===p.amt&&e.d===p.dir&&Math.abs(e.t-p.t)<=20*6e4),same=p.acc&&near.find(e=>e.c===p.acc);
     if(same){s.seen=s.seen.filter(e=>e!==same);const w=s.wait.find(x=>x.id===same.id);if(w&&!w.cash){if(!w.who&&p.who)w.who=p.who;if(!w.cat&&p.cat)w.cat=p.cat}continue}
-    s.seen.push({id:p.id,a:p.amt,d:p.dir,c:p.acc,t:p.t,v:p.v});p.dup=near.length>0||!!p.acc&&twin(p);
+    s.seen.push({id:p.id,a:p.amt,d:p.dir,c:p.acc,t:p.t,v:p.v});
+    /* the other half of a transfer you have already saved */
+    s.half=s.half.filter(h=>Math.abs(Date.now()-h.t)<5*DAY);const hf=s.half.find(h=>!h.src&&h.d===p.dir&&h.acc===p.acc&&h.a===p.amt&&Math.abs(h.t-p.t)<=2*DAY);if(hf){s.half=s.half.filter(h=>h!==hf);continue}
+    p.dup=near.length>0||!!p.acc&&twin(p);
+    const mt=mate(p);if(mt){const[o,i]=p.dir==='out'?[p,mt]:[mt,p];s.wait=s.wait.filter(x=>x!==mt);
+      if(s.auto&&o.amt===i.amt&&Math.abs(o.t-i.t)<=DAY/8&&s.pairs.some(x=>x.acc===o.acc&&x.to===i.acc)){moved(o,i);saved++}else{s.wait.push({...o,pair:i});asked++}continue}
+    /* you already filed the first half as spending or income: offer to turn it into a transfer */
+    const lt=p.acc&&!p.dup&&!p.abroad&&!p.cash&&!p.cat?s.half.filter(h=>h.src&&h.d===p.dir&&h.acc!==p.acc&&h.a===p.amt&&Math.abs(h.t-p.t)<=2*DAY&&S.tx.some(x=>x.id===h.tx&&x.amt===h.a&&x.type===h.ty)):[];
+    if(lt.length===1){const h=lt[0],q={...h.src,acc:h.acc},[o,i]=p.dir==='out'?[p,q]:[q,p];s.half=s.half.filter(x=>x!==h);s.wait.push({...o,pair:i,fix:h.tx,was:h.ty});asked++;continue}
     if(s.auto&&p.acc&&!p.dup&&!p.abroad&&p.cash){S.tx.push(entry(p,{type:'Transfer',amt:p.amt,acc:p.acc,to:'Cash'}));saved++}
     else if(s.auto&&p.acc&&!p.dup&&!p.abroad&&p.dir==='out'&&p.cat){S.tx.push(entry(p,{type:typeFor(p.cat),amt:p.amt,acc:p.acc,cat:p.cat}));saved++}
     else{s.wait.push(p);asked++}}
@@ -1062,7 +1085,7 @@ function readNew(){
 let step=0;
 function ask(){
   const w=sms().wait;if(!w.length){if(sh.open)sh.close();return}
-  const p=w[0],total=step+w.length,A={type:p.cash?'Transfer':p.dir==='out'?typeFor(p.cat):'Income',cat:p.cat||'',acc:p.acc,to:p.dir==='out'?'Cash':p.acc};if(p.dir==='in'&&!A.to)A.to='';if(p.acc&&twin(p))p.dup=true;
+  const p=w[0],total=step+w.length;if(p.pair)return askPair(p,total);const A={type:p.cash?'Transfer':p.dir==='out'?typeFor(p.cat):'Income',cat:p.cat||'',acc:p.acc,to:p.dir==='out'?p.own||'Cash':p.acc};if(p.own)A.type='Transfer';if(p.dir==='in'&&!A.to)A.to='';if(p.acc&&twin(p))p.dup=true;
   sheet(total>1?`${step+1} of ${total}`:'New bank message',`<div class="ask"><p>${p.dir==='out'?'Paid':'Received'}${p.who?(p.dir==='out'?' to':' from')+` <b>${esc(p.who)}</b>`:''}, ${dayName(p.date).toLowerCase().replace(/^\w{3},? \d.*/,()=>dayName(p.date))}</p>
   <input class="field" id="smsamt" type="number" step="any" inputmode="decimal" aria-label="Amount in rupees" value="${p.abroad?'':p.amt}" placeholder="Amount in Rs">
   ${p.abroad?'<p class="err">This was in another currency. Enter what it cost in rupees.</p>':''}${p.dup?'<p class="err">You may already have this one: there is another payment of this amount around the same time. Skip it if it is the same.</p>':''}
@@ -1087,13 +1110,25 @@ function ask(){
     if(!(amt>0))return err('Enter the amount in rupees.');if(A.type!=='Transfer'&&!A.cat&&!n)return err('Choose what this was for.');if(!A.acc)return err(A.type==='Transfer'?'Choose the account it came from.':'Choose the account.');if(A.type==='Transfer'&&(!A.to||A.to===A.acc))return err('Choose two different accounts.');
     change(rs(amt)+' saved',()=>{const s=sms();
       if(A.type!=='Transfer'){if(n)A.cat=addCat(n,A.type);keepIcon(A.cat,A.ic)}
-      S.tx.push(entry(p,{type:A.type,amt,acc:A.acc,to:A.to,cat:A.cat}));
+      const en=entry(p,{type:A.type,amt,acc:A.acc,to:A.to,cat:A.cat});S.tx.push(en);
+      if((A.type==='Expense'||A.type==='Income')&&!p.abroad&&amt===p.amt)s.half.push({d:p.dir==='out'?'in':'out',acc:A.acc,a:amt,t:p.t,tx:en.id,ty:A.type,src:{...p}});
       if((A.type==='Expense'||A.type==='Invest')&&p.who&&norm(p.who))s.shops[norm(p.who)]=A.cat;
+      if(A.type==='Transfer'&&!p.cash){const d=p.dir==='out'?'in':'out',c=d==='in'?A.to:A.acc,o=s.wait.find(x=>x.id!==p.id&&!x.pair&&x.dir===d&&x.acc===c&&x.amt===p.amt&&Math.abs(x.t-p.t)<=2*DAY);if(o)s.wait=s.wait.filter(x=>x!==o);else if(c!=='Cash')s.half.push({d,acc:c,a:p.amt,t:p.t})}
       if(!p.acc)s.from[p.k]=p.dir==='in'&&A.type==='Transfer'?A.to:A.acc;drop()});next()});
   on('#sskip',()=>{change('Message skipped',drop);next()});
   on('#slater',()=>{step=0;sh.close()});
   on('#smute',()=>{const f=p.k.split('#')[0];change(p.v==='n'?'App ignored':'Sender ignored',()=>{const s=sms();for(const k in s.from)if(k.split('#')[0]===f)delete s.from[k];s.from[f]='-';s.wait=s.wait.filter(x=>x.k.split('#')[0]!==f)});step=0;sms().wait.length?ask():sh.close()});
 }
+/* two messages that look like one transfer: one tap to confirm, and that pair of accounts is remembered */
+function askPair(o,total){
+  const i=o.pair,f=feeOf(o,i),drop=()=>sms().wait=sms().wait.filter(x=>x.id!==o.id),next=()=>{step++;if(sms().wait.length)ask();else{step=0;sh.close()}};
+  const split=()=>{const s=sms(),{pair,fix,was,...a}=o,both=[{...a,apart:1},{...i,apart:1}];s.wait=s.wait.flatMap(x=>x.id===o.id?fix?both.slice(...(was==='Income'?[0,1]:[1])):both:[x])};
+  if(![o.acc,i.acc].every(a=>accs().includes(a))){split();save();return ask()}
+  sheet(total>1?`${step+1} of ${total}`:'Your own transfer?',`<div class="ask"><p>${dayName(o.date)}. ${o.fix?`The second message has arrived. You saved the first as ${o.was==='Income'?'income':'an expense'}, but together they look like one transfer.`:'These two messages look like one transfer between your accounts.'}</p><div class="sum move"><div><b>${rs(i.amt)}</b><span class="soft">${badge(o.acc)}${esc(o.acc)} ${ic('r')} ${badge(i.acc)}${esc(i.acc)}</span></div></div>
+  <div class="sms">${esc(o.body)}</div><div class="sms">${esc(i.body)}</div>${f>0?`<p class="soft">${esc(o.acc)} took ${rs(f)} more. That is saved as a bank fee.</p>`:''}
+  <button class="go">${o.fix?'Yes, change to transfer':'Yes, save as transfer'}</button><div class="two"><button type="button" class="quiet" id="pno">No, separate</button><button type="button" class="quiet" id="plater">Later</button></div><p class="soft">${f>0?'It doesn’t count as spending or income, apart from the fee.':`It doesn’t count as spending or income.${sms().auto?` Next time, ${esc(o.acc)} to ${esc(i.acc)} is saved by itself.`:''}`}</p></div>`);
+  submit(()=>{change(rs(i.amt)+' transfer saved',()=>{const s=sms();if(o.fix)S.tx=S.tx.filter(x=>x.id!==o.fix);moved(o,i);if(!s.pairs.some(x=>x.acc===o.acc&&x.to===i.acc))s.pairs.push({acc:o.acc,to:i.acc});drop()});next()});
+  on('#pno',()=>{split();save();ask()});on('#plater',()=>{step=0;sh.close()})}
 /* called when the app opens or comes back to the front */
 function checkSms(force){const n=readNew();if((n||force)&&sms().wait.length&&!sh.open&&!$('#add').open){step=0;ask()}return n}
 function smsStart(days){const s=sms();s.on=true;s.since=Date.now()-days*864e5;save();if(sh.open)sh.close();if(!checkSms(true))toast(sms().wait.length?'':days?'Checked. Nothing needs a category.':'On. New bank messages will be read from now.')}
@@ -1133,6 +1168,7 @@ $('#view').addEventListener('click',e=>{
   if(d.day)return dayOf(d.day);
   if(d.dot){dotM=shift(dotM||month,+d.dot);$('#dots').innerHTML=dots();const n=$(`[data-dot="${d.dot}"]`);(n.disabled?$(`[data-dot="${-d.dot}"]`):n).focus({preventScroll:true});return}
   if(d.step){setMonth(shift(month,+d.step));draw();$(`[data-step="${d.step}"]`).focus()}
+  else if(d.flow){setMonth(d.flow);draw();$(`[data-flow="${month}"]`)?.focus();flow(month)}
   else if(d.m){setMonth(d.m);draw();$(`[data-m="${month}"]`)?.focus()}
   else if(d.tx){const x=S.tx[d.tx];if(x)openAdd(x,false)}
   else if(d.bill)bill(d.bill);else if('accs'in d)accounts();else if(d.hide)change(d.hide+' hidden from Home',()=>flip(d.hide));else if('rem'in d)sheet('Remember',`<ul>${reminders().join('')}</ul>`);else if(d.acc)account(d.acc);else if(d.who)person(d.who);
