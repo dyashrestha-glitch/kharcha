@@ -88,6 +88,8 @@ li:last-child>.row{border-bottom:0}
 .tiles button{background:var(--fill);border-radius:24px;padding:14px 16px;text-align:left;transition:transform .15s}
 .tiles button>span:first-child{display:flex;align-items:center;gap:9px;font-weight:500}
 header .tiles{margin-top:6px}header .tiles button{background:var(--raise);border-radius:20px;padding:12px 14px}header .tiles .num{margin-top:7px;font-size:18px}.acchead{margin:16px 0 0;justify-content:flex-start;align-items:center}.acchead h2{font-size:19px}.acchead button{margin:0 0 0 auto}
+.tile{position:relative;display:grid}header .tile button>span:first-child{padding-right:18px}header .tiles .hidea{position:absolute;top:3px;right:0;width:44px;height:48px;padding:0;background:none;display:grid;place-items:center;color:var(--soft)}.hidea svg.i{width:18px;height:18px}.rest{display:flex;align-items:center;gap:4px;min-height:44px;margin:4px 0 -14px;color:var(--slate);font-weight:600;font-size:15px}.rest svg.i{width:16px;height:16px}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:22px}.mhead h3{font:700 19px/1.3 var(--disp);margin:0}.mhead span{font-size:14px;color:var(--soft);text-align:right}.mhead+.day{padding-top:6px}#amon{margin-top:-6px}#amon button{min-height:44px;font-size:14.5px;padding:0 14px}
 .tiles em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles .badge{width:30px;height:30px;border-radius:9px;font-size:11px}
 .tiles .num{display:block;font-size:19px;margin-top:9px;overflow-wrap:anywhere}
@@ -112,7 +114,7 @@ header .tiles{margin-top:6px}header .tiles button{background:var(--raise);border
 .say{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:14px}.say b{font-weight:600}.say small{margin-left:auto}.tally{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;font-weight:500}.tally span{display:flex;align-items:center;gap:7px}
 .over .track i{background:var(--bad)}.over .num{color:var(--bad)}
 header .track{background:color-mix(in srgb,var(--ink) 13%,transparent);margin-top:18px}header .track i{background:var(--copper)}
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:180px;margin-top:20px}
+.mcap{margin-top:14px;font-size:14px}.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:170px;margin-top:6px}
 .months button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--soft);font-size:14px}
 .months i{width:100%;border-radius:12px;background:light-dark(#a9c3c8,#3c626d)}
 .months .on{color:var(--ink);font-weight:600}.months .on i{background:var(--copper)}
@@ -150,7 +152,7 @@ header .track{background:color-mix(in srgb,var(--ink) 13%,transparent);margin-to
 .lede{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px;align-items:end}
 .empty .pot{width:112px;margin:0 auto 10px}
 /* the month in dots */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;margin-top:12px;row-gap:2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;margin-top:12px;row-gap:2px}
 .cal small{color:var(--soft);font-size:13px;padding-bottom:4px}
 .cal button,.cal span{width:44px;height:44px;max-width:100%;display:grid;place-items:center}
 .cal i{width:6px;height:6px;border-radius:50%;background:var(--line)}
@@ -172,6 +174,7 @@ header .track{background:color-mix(in srgb,var(--ink) 13%,transparent);margin-to
 .pills{display:flex;min-height:50px;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:3px 20px}
 #who{flex-wrap:wrap;overflow:visible;min-height:auto;gap:7px;margin:0;padding:3px 0}#who button{max-width:100%;border-radius:16px;font-size:15px;overflow-wrap:anywhere}
 #acc,#to,#sacc,#sto{grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;min-height:auto;gap:7px;margin:0;padding:3px 0}#acc:not([hidden]),#to:not([hidden]),#sacc:not([hidden]),#sto:not([hidden]){display:grid}#acc button,#to button,#sacc button,#sto button{padding:0 4px 0 12px;gap:6px;font-size:13.5px;letter-spacing:-.01em;line-height:1.1;text-align:left;border-radius:16px;overflow-wrap:anywhere}#add{max-height:97%}
+.when{display:flex;justify-content:center;gap:7px;margin:0 0 10px;flex:none}.when>*{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:22px;background:var(--fill);font-weight:500;font-size:15px;white-space:nowrap;cursor:pointer}.when .on{background:var(--pick);color:var(--onpick);font-weight:600}.when input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.when label:focus-within{outline:3px solid var(--copper);outline-offset:2px}
 #rekey{align-self:center;min-height:44px;padding:0 14px;margin:-8px 0 0;font-weight:600;color:var(--slate)}#add.nokeys #keys,#add:not(.nokeys) #rekey{display:none}#add.nokeys .go{margin-top:12px}#add:not(.nokeys) #body{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent);padding-bottom:22px}
 .pills button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:22px;background:var(--fill);font-weight:500}
 .pills .badge{width:26px;height:26px;border-radius:8px;font-size:10px;margin-left:-6px}
@@ -226,6 +229,7 @@ dialog{overscroll-behavior:contain}
 <dialog id="add" aria-label="Entry">
   <div class="top"><div class="seg" id="kind"></div><button class="round" data-close aria-label="Close"></button></div>
   <div id="amt" aria-live="polite" tabindex="-1" autofocus style="outline:0"></div>
+  <div class="when" id="when" role="group" aria-label="Date"><button type="button" data-ago="0">Today</button><button type="button" data-ago="1">Yesterday</button><label><span id="datelab"></span><input id="date" type="date" aria-label="Choose another date"></label></div>
   <button type="button" id="rekey">Change amount</button>
   <div id="body">
     <div class="seg" id="loan"></div>
@@ -236,7 +240,7 @@ dialog{overscroll-behavior:contain}
     <span class="tag" id="whotag">Person</span><div class="pills" id="who"></div>
     <div class="two"><input class="field" id="payee" list="names" autocomplete="off"><input class="field" id="note" placeholder="Note" aria-label="Note" autocomplete="off"></div>
     <datalist id="names"></datalist>
-    <div class="two"><input class="field" id="date" type="date" aria-label="Date"><label class="check" id="repwrap"><input type="checkbox" id="rep">Repeats monthly</label></div>
+    <label class="check" id="repwrap"><input type="checkbox" id="rep">Repeats monthly</label>
     <button class="plain del" id="del">Delete entry</button>
   </div>
   <div id="keys"></div>
@@ -435,7 +439,7 @@ const reminders=()=>[...(S.bills||[])].sort((a,b)=>a.next.localeCompare(b.next))
 const V={
 home(){
   const l=inMonth(month),sp=sum(of(l,'Expense')),inc=sum(of(l,'Income')),lim=limits(),left=tidy(lim-sp),now=today().slice(0,7),t=new Date(),n=dim(t)-t.getDate()+1;
-  const vis=accs().filter(a=>!hid(a)).map(a=>[a,balance(a)]).sort((a,b)=>b[1]-a[1]),tot=tidy(vis.reduce((s,a)=>s+a[1],0)),who=Object.entries(owed()).filter(p=>p[1]),rem=reminders();
+  const vis=accs().filter(a=>!hid(a)).map(a=>[a,balance(a)]).sort((a,b)=>b[1]-a[1]),tot=tidy(vis.reduce((s,a)=>s+a[1],0)),rem=reminders(),nh=accs().filter(hid).length;
   /* the budget card: teal when fine, clay when fast, red when over */
   const tone=!lim?'':left<0?'over':moodOf(month)==='side'&&month===now?'fast':'fine',day=t.getDate()/dim(t)*100;
   const budget=lim?`<button class="plan ${tone}" data-go="budget"><span><em>${left<0?'Over budget by':month===now?'Left to spend':month<now?'Under budget by':'Budget'}</em><b class="num">${r0(Math.abs(left))}</b></span><span class="track"><i style="width:${Math.min(100,sp/lim*100)}%"></i>${month===now?`<u style="left:${day}%"></u>`:''}</span><span><small>${left>0&&month===now?n===1?'Last day of the month':`${r0(Math.floor(left/n))} a day, ${n} days left`:`${r0(sp)} spent`}</small><small>${tone==='fast'?'Slow down a little':'of '+r0(lim)}</small></span></button>`
@@ -443,7 +447,7 @@ home(){
   const st=potState();poked=0;
   return`<header>${bar('Kharcha')}<div class="talk"><button id="pot" aria-label="Poke the money pot">${pot(st.level,st.mood)}<i class="coin ${coin}"></i></button><div class="bub" id="bub" aria-live="polite">${esc(line||st.say[0])}</div></div><p>Total balance</p><div id="total">${big(r0(tot))}</div>
   <p class="flow"><b>${r0(inc)}</b> in, <b>${r0(sp)}</b> out in ${say(month,{month:'long'})}</p>${budget}
-  <div class="head acchead"><h2>Accounts</h2><button data-accs>Manage</button></div>${vis.length?`<div class="tiles">${[...vis].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4).map(([a,v])=>`<button data-acc="${esc(a)}"><span>${badge(a)}<em>${esc(a)}</em></span><span class="num ${v<0?'out':''}">${r0(v)}</span></button>`).join('')}</div>`:'<p>All your accounts are hidden. Tap Manage to show one.</p>'}</header>
+  <div class="head acchead"><h2>Accounts</h2><button data-accs>Manage</button></div>${vis.length?`<div class="tiles">${[...vis].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,4).map(([a,v])=>`<div class="tile"><button data-acc="${esc(a)}"><span>${badge(a)}<em>${esc(a)}</em></span><span class="num ${v<0?'out':''}">${r0(v)}</span></button><button class="hidea" data-hide="${esc(a)}" aria-label="Hide ${esc(a)}">${ic('eye')}</button></div>`).join('')}</div>${vis.length>4||nh?`<button class="rest" data-accs>${[vis.length>4&&`${vis.length-4} more`,nh&&`${nh} hidden`].filter(Boolean).join(', ')}${ic('r')}</button>`:''}`:'<p style="padding-bottom:6px">All your accounts are hidden. Tap Manage to show one.</p>'}</header>
   ${!S.tx.length&&!Object.values(S.open).some(Boolean)?`<section class="bare"><label class="note" style="cursor:pointer"><span class="dot">${ic('up')}</span><span><b>Upload your backup</b><small>Bring in your old entries first</small></span>${ic('r')}<input type="file" id="file" accept=".json,.csv,.txt,application/json,text/csv" style="position:absolute;opacity:0;width:1px"></label></section>`:''}${smsCard()}
   ${S.tx.length?`<section id="dots">${dots()}</section>`:''}
   ${rem.length?`<section><div class="head"><h2>Remember</h2>${rem.length>3?`<button data-rem>See all ${rem.length}</button>`:''}</div><ul>${rem.slice(0,3).join('')}</ul></section>`:''}`},
@@ -470,7 +474,7 @@ reports(){
   const k=n=>n>=1e7?(n/1e7).toFixed(1)+' Cr':n>=1e5?(n/1e5).toFixed(1)+' L':n>=1e4?Math.round(n/1e3)+'K':Math.round(n).toLocaleString('en-IN');
   const facts=[['Money in',rs(inc)],['Money out',rs(A)],[inc<A?'Overspent':'Left over',rs(Math.abs(tidy(inc-A)))],B&&[`All of ${pn}`,rs(B)+' out'],cs[0]&&['Biggest category',esc(cs[0][0])],last&&['Last entry recorded',say(last,{day:'numeric',month:'short',year:'numeric'})]].filter(Boolean);
   return`<header>${bar('Reports')}<div class="lead">${!A?`Nothing spent in ${nm}`:!Bp?`${r0(A)} spent in ${nm}`:!Math.round(d)?`Same spending as ${pn}`:`${r0(Math.abs(d))} ${d>0?'more':'less'} than ${cur?'this point in ':''}${pn}`}</div>
-  <div class="months">${ms.map((m,i)=>`<button data-m="${m}" class="${m===month?'on':''}" aria-pressed="${m===month}" aria-label="${say(m,{month:'long',year:'numeric'})}, ${rs(tot[i])}"><span>${tot[i]?k(tot[i]):''}</span><i style="height:${Math.max(2,tot[i]/mx*70)}%"></i>${say(m,{month:'short'})}</button>`).join('')}</div></header>
+  <p class="mcap">Total spent each month. Tap a bar to see that month.</p><div class="months">${ms.map((m,i)=>`<button data-m="${m}" class="${m===month?'on':''}" aria-pressed="${m===month}" aria-label="${say(m,{month:'long',year:'numeric'})}, ${rs(tot[i])}"><span>${tot[i]?k(tot[i]):''}</span><i style="height:${Math.max(2,tot[i]/mx*70)}%"></i>${say(m,{month:'short'})}</button>`).join('')}</div></header>
   ${spendPie(cs,A,nm,l)}
   <section><div class="head"><h2>${nm} review</h2></div><ul class="facts">${facts.map(([a,b])=>`<li><span>${a}</span><span class="num">${b}</span></li>`).join('')}</ul></section>
   ${smsPanel()}`}
@@ -490,7 +494,7 @@ function spendPie(cs,A,nm,l){
   return`<section><div class="head"><h2>Where the money went</h2></div><div class="pie"><svg viewBox="0 0 300 300" role="group" aria-label="Spending by category">${paths}</svg><div><small>Spent in ${nm}</small><b>${r0(A)}</b></div></div><p class="hint">Tap a slice or a row to see the dates and notes</p>
   ${top.map(([c,v])=>li(c,v,h[c],icon(c),n[c]+(n[c]>1?' entries':' entry'))).join('')}${rest.map(([c,v])=>li(c,v,0,icon(c),n[c]+(n[c]>1?' entries':' entry'))).join('')}${none.length?`<h3 class="nil">Nothing spent in ${nm}</h3><ul>${none.map(c=>`<li><div class="row slim"><span class="ic" aria-hidden="true">${icon(c)}</span><div><b>${esc(c)}</b></div><span class="num">${rs(0)}</span></div></li>`).join('')}</ul>`:''}</section>`}
 /* everything spent on one category this month: by date, or added up by item */
-let reopen='',reAcc='',view='date';
+let reopen='',reAcc='',reTop=0,view='date';
 function category(c){
   const nm=say(month,{month:'long'});
   if(!c){const all=Object.entries(byCat(inMonth(month))).sort((a,b)=>b[1]-a[1]),rest=all.slice(all.length>8?7:8);sheet('Everything else',`<ul>${rest.map(([k,v])=>`<li><button type="button" class="row" data-cat="${esc(k)}"><span class="ic" aria-hidden="true">${icon(k)}</span><div><b>${esc(k)}</b></div><span class="num">${rs(tidy(v))}</span></button></li>`).join('')}</ul>`);return}
@@ -536,10 +540,18 @@ function iconSheet(c){sheet('Icon for '+c,`<div class="icons">${iconGrid(iconKey
 /* ---------- add and edit an entry ---------- */
 let F,wide=false;
 const setMonth=m=>{if(/^\d{4}-\d\d$/.test(m)){month=m;shown=60;dotM=''}};
+/* the day it happened: two quick choices, or any older date */
+const ago=n=>{const d=parse(today());d.setDate(d.getDate()-n);return key(d)};
+function when(){
+  const v=$('#date').value,other=v&&v!==ago(0)&&v!==ago(1);
+  $('#when').querySelectorAll('button').forEach(b=>{const y=v===ago(+b.dataset.ago);b.className=y?'on':'';b.setAttribute('aria-pressed',y)});
+  $('#date').parentElement.className=other?'on':'';$('#datelab').textContent=other?say(v,{day:'numeric',month:'short',...(v.slice(0,4)===today().slice(0,4)?{}:{year:'numeric'})}):'Older date'}
+$('#date').addEventListener('input',when);$('#date').addEventListener('click',e=>{try{e.target.showPicker()}catch{}});
+$('#when').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#date').value=ago(+b.dataset.ago);when()}});
 function openAdd(x={},isNew=true){
   const type=x.type||'Expense';
   F={old:isNew?null:x,type,v:x.amt?(x.amt%1?x.amt.toFixed(2):String(x.amt)):'',fresh:true,cat:x.cat||'',acc:x.acc??(type==='Transfer'?'Laxmi':'Cash'),to:x.to??'Cash'};wide=false;
-  $('#payee').value=x.payee||'';$('#note').value=x.note||'';$('#newcat').value='';$('#date').value=x.date||today();$('#rep').checked=false;$('#del').hidden=isNew;
+  $('#payee').value=x.payee||'';$('#note').value=x.note||'';$('#newcat').value='';$('#date').value=x.date||today();when();$('#rep').checked=false;$('#del').hidden=isNew;
   if(isNew){const l=accs().filter(a=>!hid(a)).concat(accs());if(!accs().includes(F.acc))F.acc=l.find(a=>a!==F.to)||l[0];if(!accs().includes(F.to))F.to=l.find(a=>a!==F.acc)||''}
   keys(isNew);form();$('#add').showModal();$('#body').scrollTop=0;
 }
@@ -598,7 +610,7 @@ $('#save').onclick=()=>{
   for(const k of['cat','to','payee'])delete o[k];
   if(type==='Transfer')o.to=F.to;else o.payee=payee;
   $('#add').close();
-  change(old?'Changes saved':rs(o.amt)+' saved',()=>{
+  change(old?'Changes saved':rs(o.amt)+' saved'+(date===today()?'':' for '+dayName(date).replace(/^(Yesterday|Tomorrow)$/,w=>w.toLowerCase())),()=>{
     if(type==='Expense'||type==='Income'){o.cat=F.cat||'Other';const n=clean($('#newcat').value);
       if(n)o.cat=addCat(n,type);keepIcon(o.cat,F.ic)}
     if(!old){coin=type==='Expense'||type==='Lend'||type==='Repay'?'out':PLUS.includes(type)?'in':'';line=react(type,o.cat)}
@@ -614,40 +626,53 @@ function sheet(t,h){delete sh.dataset.cat;delete sh.dataset.from;sh.setAttribute
 const err=m=>sh.querySelector('.err').textContent=m,on=(s,f)=>{const e=sh.querySelector(s);if(e)e.onclick=f},submit=f=>sh.querySelector('form').onsubmit=e=>{e.preventDefault();f()},val=s=>{const v=sh.querySelector(s).value;return v.trim()===''?NaN:+v};
 const numField=(id,label,v='',ph='')=>`<label>${label}<input class="field" id="${id}" type="number" step="any" inputmode="decimal" value="${v}" placeholder="${ph}"></label>`;
 sh.addEventListener('change',e=>{const t=e.target;if(t.type==='file'&&t.files[0]){t.files[0].text().then(x=>restore(x,badFile));t.value=''}});
-sh.addEventListener('click',e=>{const m=e.target.closest('[data-act]');if(m)return act(m.dataset.act);if(e.target.closest('[data-close]'))sh.close();const a=e.target.closest('[data-acc]');if(a)account(a.dataset.acc);const ea=e.target.closest('[data-edacc]');if(ea)editAccount(ea.dataset.edacc);const dy=e.target.closest('[data-day]');if(dy)dayOf(dy.dataset.day);const bl=e.target.closest('[data-bill]');if(bl)bill(bl.dataset.bill);const wh=e.target.closest('[data-who]');if(wh)person(wh.dataset.who);const c=e.target.closest('[data-cat]');if(c&&c!==sh)category(c.dataset.cat);
-  const t=e.target.closest('[data-tx]');if(t){reopen=sh.dataset.cat;reAcc=sh.dataset.from;sh.close();openAdd(S.tx[t.dataset.tx],false)}});
+sh.addEventListener('click',e=>{const m=e.target.closest('[data-act]');if(m)return act(m.dataset.act);if(e.target.closest('[data-close]'))sh.close();const a=e.target.closest('[data-acc]');if(a)account(a.dataset.acc);const dy=e.target.closest('[data-day]');if(dy)dayOf(dy.dataset.day);const bl=e.target.closest('[data-bill]');if(bl)bill(bl.dataset.bill);const wh=e.target.closest('[data-who]');if(wh)person(wh.dataset.who);const c=e.target.closest('[data-cat]');if(c&&c!==sh)category(c.dataset.cat);
+  const t=e.target.closest('[data-tx]');if(t){reopen=sh.dataset.cat;reAcc=sh.dataset.from;reTop=sh.scrollTop;sh.close();openAdd(S.tx[t.dataset.tx],false)}});
 /* after editing an entry opened from a category or an account, go back there */
-$('#add').addEventListener('close',()=>{const c=reopen,a=reAcc;reopen=reAcc='';if(c&&tab==='reports'&&!sh.open)category(c);else if(a&&!sh.open)account(a)});
+$('#add').addEventListener('close',()=>{const c=reopen,a=reAcc;reopen=reAcc='';if(c&&tab==='reports'&&!sh.open)category(c);else if(a&&!sh.open)account(a,reTop||1)});
 for(const d of[$('#add'),sh])d.addEventListener('pointerdown',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right))d.close()});
 
 function accounts(){
-  const li=a=>`<li class="acc ${hid(a)?'off':''}"><button type="button" class="row slim" data-edacc="${esc(a)}">${badge(a)}<div><b>${esc(a)}</b>${hid(a)?'<small>Hidden</small>':''}</div><span class="num ${balance(a)<0?'out':''}">${rs(balance(a))}</span></button><button type="button" class="eye" data-eye="${esc(a)}" aria-label="${hid(a)?'Show':'Hide'} ${esc(a)}">${ic(hid(a)?'eyeoff':'eye')}</button></li>`,s=[...accs()].sort((a,b)=>hid(a)-hid(b)||balance(b)-balance(a));
-  sheet('Accounts',`<p class="soft">Tap the eye to hide an account from Home and its total. Tap a name to correct or delete it.</p><ul>${s.map(li).join('')}</ul><button type="button" class="quiet" id="newacc">Add an account</button>`);
+  const li=a=>`<li class="acc ${hid(a)?'off':''}"><button type="button" class="row slim" data-acc="${esc(a)}">${badge(a)}<div><b>${esc(a)}</b>${hid(a)?'<small>Hidden</small>':''}</div><span class="num ${balance(a)<0?'out':''}">${rs(balance(a))}</span></button><button type="button" class="eye" data-eye="${esc(a)}" aria-label="${hid(a)?'Show':'Hide'} ${esc(a)}">${ic(hid(a)?'eyeoff':'eye')}</button></li>`,s=[...accs()].sort((a,b)=>hid(a)-hid(b)||balance(b)-balance(a));
+  sheet('Accounts',`<p class="soft">Tap the eye to hide an account from Home and its total. Tap a name to see its entries, correct its balance or delete it.</p><ul>${s.map(li).join('')}</ul><button type="button" class="quiet" id="newacc">Add an account</button>`);
   sh.querySelector('ul').onclick=e=>{const a=e.target.closest('[data-eye]')?.dataset.eye;if(!a)return;const y=sh.scrollTop;change(a+(hid(a)?' is back on Home':' hidden from Home'),()=>flip(a));accounts();sh.scrollTop=y;[...sh.querySelectorAll('[data-eye]')].find(b=>b.dataset.eye===a).focus({preventScroll:true})};
   on('#newacc',()=>{sheet('Add an account',`<label>Account name<input class="field" id="an" maxlength="30" autocomplete="off"></label>${numField('ab','Balance today','','0')}<button class="go">Add account</button>`);
     submit(()=>{const n=clean(sh.querySelector('#an').value),v=val('#ab')||0;if(!n||accs().some(a=>a.toLowerCase()===n.toLowerCase()))return err('Enter an account name you have not used yet.');sh.close();change(n+' added',()=>{const b=BASE.find(a=>a.toLowerCase()===n.toLowerCase())||n;S.gone=(S.gone||[]).filter(a=>a!==b);if(!BASE.includes(b))(S.banks=S.banks||[]).push(b);S.open[b]=0;S.open[b]=tidy(v-balance(b))})})});
 }
-/* tap an account: what was spent from it, newest first, across all months */
-let accView='Expense';
-function account(a){
-  let n=20;const nm=say(month,{month:'long'}),b=balance(a),sp=sum(of(inMonth(month).filter(x=>x.acc===a),'Expense'));
-  sheet(a,`<div class="sum">${badge(a)}<div><b class="${b<0?'out':''}">${rs(b)}</b><span class="soft">${rs(sp)} spent in ${nm}</span></div><button type="button" class="ed" id="edacc">Edit</button></div>
-  <div class="seg" id="aview"><button type="button" data-v="Expense">Expenses</button><button type="button" data-v="all">Everything</button></div><div id="alist" style="margin-top:-14px"></div>`);
-  sh.dataset.from=a;
-  const item=x=>{const plus=x.type==='Transfer'?x.to===a:PLUS.includes(x.type);return`<li><button type="button" class="row" data-tx="${S.tx.indexOf(x)}"><span class="ic" aria-hidden="true">${x.cat?icon(x.cat):glyph(TYPES[x.type]||'tag')}</span><div><b>${esc(name(x))}</b><small>${esc([x.cat&&x.payee,x.note].filter(Boolean).join(', '))}</small></div><span class="num ${plus?'in':''}">${accView==='all'?plus?'+':'−':''}${rs(x.amt)}</span></button></li>`};
+/* tap an account: everything in and out of it, newest first, across all months */
+let accView='all',accMon='',accN=40;
+function account(a,back){
+  if(!back){accView='all';accMon='';accN=40}
+  const b=balance(a),mine=sorted(S.tx.filter(x=>x.acc===a||x.to===a)),mon=[...new Set(mine.map(x=>x.date.slice(0,7)))],yr=today().slice(0,4);
+  const mName=(m,w)=>say(m,{month:w,...(m.slice(0,4)===yr?{}:{year:'numeric'})}),plus=x=>x.type==='Transfer'?x.to===a:PLUS.includes(x.type);
+  if(accMon&&!mon.includes(accMon))accMon='';
+  sheet(a,`<div class="sum">${badge(a)}<div><b class="${b<0?'out':''}">${rs(b)}</b><span class="soft">${mine.length?`${mine.length} ${mine.length>1?'entries':'entry'} since ${say(mon[mon.length-1],{month:'short',year:'numeric'})}`:'No entries yet'}</span></div><button type="button" class="ed" id="edacc">Edit</button></div>
+  <div class="seg" id="aview"><button type="button" data-v="all">All</button><button type="button" data-v="Expense">Expenses</button><button type="button" data-v="Income">Income</button><button type="button" data-v="Transfer">Transfers</button></div>
+  ${mon.length>1?`<div class="pills" id="amon" role="group" aria-label="Month"><button type="button" data-m="">All months</button>${mon.map(m=>`<button type="button" data-m="${m}">${mName(m,'short')}</button>`).join('')}</div>`:''}<div id="alist" style="margin-top:-14px"></div>`);
+  sh.dataset.from=a;let more=false;
+  const item=x=>`<li><button type="button" class="row" data-tx="${S.tx.indexOf(x)}"><span class="ic" aria-hidden="true">${x.cat?icon(x.cat):glyph(TYPES[x.type]||'tag')}</span><div><b>${esc(name(x))}</b><small>${esc([x.cat&&x.payee,x.note].filter(Boolean).join(', '))}</small></div><span class="num ${plus(x)?'in':''}">${plus(x)?'+':'−'}${rs(x.amt)}</span></button></li>`;
   const put=()=>{
-    const l=sorted(S.tx.filter(x=>accView==='all'?x.acc===a||x.to===a:x.type==='Expense'&&x.acc===a)),y=today().slice(0,4);let h='',k='';
-    for(const x of l.slice(0,n)){if(x.date!==k){if(k)h+='</ul>';k=x.date;const t=sum(l.filter(z=>z.date===k&&z.type==='Expense'));h+=`<div class="day"><span>${k.slice(0,4)===y?dayName(k):say(k,{day:'numeric',month:'long',year:'numeric'})}</span><span>${t?rs(t)+' spent':''}</span></div><ul>`}h+=item(x)}
-    press1(sh.querySelector('#aview'),accView,'v');sh.querySelector('#alist').innerHTML=l.length?h+'</ul>'+(l.length>n?'<button type="button" class="plain" id="aold">Show older</button>':''):none(accView==='all'?'Nothing here yet':'No expenses from '+esc(a)+' yet','Entries you add will show up here.');
-    on('#aold',()=>{n+=40;put()})};
-  put();sh.querySelector('#aview').onclick=e=>{const b=e.target.closest('button');if(b){accView=b.dataset.v;n=20;put()}};on('#edacc',()=>editAccount(a));
+    const l=mine.filter(x=>(accView==='all'||x.type===accView)&&(!accMon||x.date.startsWith(accMon))),T={};let h='',k='',m='';
+    for(const x of l){const t=T[x.date.slice(0,7)]||(T[x.date.slice(0,7)]=[0,0]);t[plus(x)?0:1]+=x.amt}
+    for(const x of l.slice(0,accN)){
+      if(x.date!==k){if(k)h+='</ul>';k=x.date;const q=k.slice(0,7);if(q!==m){m=q;h+=`<div class="mhead"><h3>${mName(m,'long')}</h3><span>${[T[m][0]&&r0(T[m][0])+' in',T[m][1]&&r0(T[m][1])+' out'].filter(Boolean).join(', ')}</span></div>`}h+=`<div class="day"><span>${dayName(k)}</span></div><ul>`}
+      h+=item(x)}
+    more=l.length>accN;press1(sh.querySelector('#aview'),accView,'v');const mp=sh.querySelector('#amon');if(mp)press1(mp,accMon,'m');
+    sh.querySelector('#alist').innerHTML=l.length?h+'</ul>'+(more?'<button type="button" class="plain" id="aold">Show older</button>':''):none(`No ${{all:'entries',Expense:'expenses',Income:'income',Transfer:'transfers'}[accView]} ${accMon?'in '+mName(accMon,'long'):'in '+esc(a)+' yet'}`,mine.length?'Try another button above.':'Entries you add will show up here.');
+    on('#aold',older)},older=()=>{accN+=60;put()};
+  put();
+  /* older entries load by themselves near the end of the list */
+  sh.onscroll=()=>{if(sh.dataset.from===a&&more&&sh.scrollTop+sh.clientHeight>sh.scrollHeight-600)older()};
+  sh.querySelector('#aview').onclick=e=>{const b=e.target.closest('button');if(b){accView=b.dataset.v;accN=40;put()}};
+  const mp=sh.querySelector('#amon');if(mp){mp.onclick=e=>{const b=e.target.closest('button');if(b){accMon=b.dataset.m;accN=40;put()}};const c=mp.querySelector('[aria-pressed=true]');if(c&&accMon)mp.scrollLeft=c.offsetLeft-mp.offsetLeft-20}
+  if(back)sh.scrollTop=back;on('#edacc',()=>editAccount(a));
 }
 function editAccount(a){
   const l=inMonth(month).filter(x=>x.acc===a),b=balance(a),o=+S.open[a]||0;
   sheet(a,`<ul class="facts"><li><span>Income in ${say(month,{month:'long'})}</span><span class="num">${rs(sum(of(l,'Income')))}</span></li><li><span>Spent in ${say(month,{month:'long'})}</span><span class="num">${rs(sum(of(l,'Expense')))}</span></li></ul>
   ${numField('now','Balance today, if it needs correcting',b)}<details><summary>Opening balance</summary>${numField('op','Before your first entry',o)}</details><button class="go">Save balance</button><div class="two"><button type="button" class="quiet" id="see">See entries</button><button type="button" class="quiet" id="hide">${hid(a)?'Show on Home':'Hide from Home'}</button></div>${accs().length>1?'<button type="button" class="plain del" id="delacc">Delete account</button>':''}`);
   submit(()=>{const v=val('#now'),w=val('#op');if(isNaN(v)&&isNaN(w))return err('Enter a balance.');sh.close();if(!isNaN(v)&&v!==b)change(a+' balance updated',()=>S.open[a]=tidy(v-(b-o)));else if(!isNaN(w)&&w!==o)change(a+' opening balance updated',()=>S.open[a]=w)});
-  on('#see',()=>{sh.close();only=a;filt='all';q='';go('activity')});
+  on('#see',()=>account(a));
   on('#hide',()=>{const h=hid(a);sh.close();change(a+(h?' is back on Home':' hidden from Home'),()=>flip(a))});on('#delacc',()=>dropAccount(a));
 }
 const flip=a=>S.hidden=hid(a)?S.hidden.filter(x=>x!==a):(S.hidden||[]).concat(a);
@@ -897,7 +922,7 @@ $('#view').addEventListener('click',e=>{
   if(d.step){setMonth(shift(month,+d.step));draw();$(`[data-step="${d.step}"]`).focus()}
   else if(d.m){setMonth(d.m);draw();$(`[data-m="${month}"]`)?.focus()}
   else if(d.tx){const x=S.tx[d.tx];if(x)openAdd(x,false)}
-  else if(d.bill)bill(d.bill);else if('accs'in d)accounts();else if('rem'in d)sheet('Remember',`<ul>${reminders().join('')}</ul>`);else if(d.acc)account(d.acc);else if(d.who)person(d.who);
+  else if(d.bill)bill(d.bill);else if('accs'in d)accounts();else if(d.hide)change(d.hide+' hidden from Home',()=>flip(d.hide));else if('rem'in d)sheet('Remember',`<ul>${reminders().join('')}</ul>`);else if(d.acc)account(d.acc);else if(d.who)person(d.who);
   else if(d.lim)limit(d.lim);else if(d.goal)goal(+d.goal);else if('newgoal'in d)newGoal();
   else if(d.go){if(d.go==='activity'){only='';filt='all';q=''}go(d.go)}
   else if('only'in d){only='';list()}else if(d.f){filt=d.f;shown=60;list();$(`[data-f="${filt}"]`).focus()}
