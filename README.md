@@ -27,7 +27,7 @@ Open the **Actions** tab. A green tick means the app is ready. A red cross means
 
 ### 4. Bring your old entries
 
-In the old Kharcha: **Reports → Save backup file**. In the new app: **Upload your backup** on Home (later, it is under **Reports**).
+In the old Kharcha: **Reports → Save backup file**. In the new app: **Upload your backup** on Home (later, it is in the **menu**, the three lines at the top).
 You can also upload a spreadsheet saved as CSV; see `backup-template.csv` for the columns.
 Do this before turning on bank SMS, and keep the old app until your balances look right.
 

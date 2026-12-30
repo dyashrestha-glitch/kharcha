@@ -215,7 +215,7 @@ public class MainActivity extends Activity {
                 saving = text;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("application/json")
+                        .setType(name.endsWith(".csv") ? "text/csv" : "application/json")
                         .putExtra(Intent.EXTRA_TITLE, name);
                 try {
                     startActivityForResult(i, SAVE_FILE);
